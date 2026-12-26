@@ -5,6 +5,8 @@
 
 **Галерея с текстами и картинками: [r1aven15.github.io/tech-posts-portfolio](https://r1aven15.github.io/tech-posts-portfolio/)**
 
+<img src="posts/02-headphones/cover.png" width="380" alt="Пример инфографики: ANC в наушниках">
+
 ## Примеры
 
 | № | Пост | Текст | Инфографика |
