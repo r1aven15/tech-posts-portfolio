@@ -2,3 +2,4 @@ orders/
 radar/latest.*
 radar/report-*.md
 __pycache__/
+outbox/

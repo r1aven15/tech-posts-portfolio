@@ -82,9 +82,18 @@
 ## 9. Автоматика
 
 - `scripts/radar.py` — поиск вакансий в публичных Telegram-каналах
-  (`radar/channels.txt`, `radar/keywords.txt`).
-- `scripts/new_order.py` — папка заказа с брифом.
-- `scripts/render.sh` + `scripts/build_gallery.py` — сборка картинок и галереи.
+  (`radar/channels.txt`, `radar/keywords.txt`); пишет `radar/latest.md`,
+  `radar/latest.json` и панель `radar/panel.html` с кнопкой «Скопировать отклик».
+- `scripts/make_reply.py 1` — готовый текст отклика под вакансию, файл в `outbox/`.
+- `scripts/bot_inbox.py` — бот: пересылаешь ему сообщение клиента, появляется папка
+  заказа с брифом и приходит ответ с вопросами. Запуск: `TG_BOT_TOKEN=... python3 scripts/bot_inbox.py`.
+- `scripts/new_order.py "Клиент"` — папка заказа вручную.
+- `scripts/render.sh` + `scripts/build_gallery.py` — картинки и галерея.
+- Где искать руками и какие заказы брать — `pipeline/where-to-look.md`.
+
+Чего автоматика не делает: не пишет людям от твоего имени. Массовые сообщения с
+аккаунта — быстрый путь к блокировке, поэтому отправка остаётся ручной, а бот только
+принимает заказы и отвечает тебе.
 
 Для ежедневного запуска радара достаточно cron на своей машине:
 

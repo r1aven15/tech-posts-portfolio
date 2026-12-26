@@ -103,9 +103,12 @@ radar/                каналы и слова для поиска вакан�
 - Процесс, чек-лист качества и правила — [`pipeline/README.md`](pipeline/README.md).
 - Бриф для клиента — [`pipeline/brief.md`](pipeline/brief.md).
 - Шаблоны сообщений — [`pipeline/replies.md`](pipeline/replies.md).
+- Где искать заказы бесплатно и какие брать — [`pipeline/where-to-look.md`](pipeline/where-to-look.md).
 - Поиск вакансий: `python3 scripts/radar.py` — читает публичные Telegram-каналы
-  из `radar/channels.txt`, отбирает по словам из `radar/keywords.txt`,
-  кладёт отчёт в `radar/latest.md`.
+  из `radar/channels.txt`, отбирает по словам из `radar/keywords.txt`, кладёт отчёт
+  в `radar/latest.md`, данные в `radar/latest.json`, панель — `radar/panel.html`.
+- Отклик под вакансию: `python3 scripts/make_reply.py 1` — текст в `outbox/`.
+- Приём заказов ботом: `TG_BOT_TOKEN=... python3 scripts/bot_inbox.py`.
 - Новый заказ: `python3 scripts/new_order.py "Имя клиента"` — папка в `orders/`
   с брифом и чек-листом.
 
