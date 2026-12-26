@@ -108,7 +108,8 @@ radar/                каналы и слова для поиска вакан�
   из `radar/channels.txt`, отбирает по словам из `radar/keywords.txt`, кладёт отчёт
   в `radar/latest.md`, данные в `radar/latest.json`, панель — `radar/panel.html`.
 - Пачка откликов на день: `python3 scripts/daily.py` — три текста в `outbox/`.
-- Приём заказов ботом: `TG_BOT_TOKEN=... python3 scripts/bot_inbox.py`.
+- Приём заказов ботом: `@Helping19_bot` (`scripts/bot_inbox.py`).
+- Kwork: готовые тексты кворков — [`kwork/listings.md`](kwork/listings.md).
 - Новый заказ: `python3 scripts/new_order.py "Имя клиента"` — папка в `orders/`
   с брифом и чек-листом.
 
