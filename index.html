@@ -102,10 +102,7 @@
     border: 1px solid var(--line);
     border-radius: 18px;
     padding: 22px 24px;
-    max-height: 440px;
-    overflow: auto;
-    scrollbar-width: thin;
-    scrollbar-color: rgba(255,255,255,.22) transparent;
+    overflow: hidden;
   }
   .tg strong { color: var(--text); }
   .actions { display: flex; gap: 12px; flex-wrap: wrap; }
@@ -133,6 +130,7 @@
   .how p { color: var(--muted); font-size: 15.5px; }
 
   .cta { border: 1px solid rgba(255, 107, 44, .35); background: linear-gradient(160deg, rgba(255, 107, 44, .14), rgba(255, 107, 44, .04)); border-radius: 24px; padding: 36px; margin: 40px 0 0; display: flex; gap: 28px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+  .cta > div { flex: 1 1 460px; }
   .cta h2 { font-family: var(--display); font-weight: 800; font-size: clamp(22px, 3vw, 30px); letter-spacing: -.03em; }
   .cta p { color: var(--cream); opacity: .82; margin-top: 8px; }
   footer { padding: 40px 0 64px; color: var(--dim); font-size: 14px; display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
