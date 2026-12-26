@@ -154,6 +154,8 @@ h1 .accent { color: var(--orange); }
   white-space: nowrap;
 }
 
+.card .value.range { font-size: 58px; }
+
 .card .value small {
   font-family: 'Plex', sans-serif;
   font-weight: 600;

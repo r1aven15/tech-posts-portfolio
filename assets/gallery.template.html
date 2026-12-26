@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Посты о технике с инфографикой — портфолио Владимира Анисимова</title>
+<meta name="description" content="Примеры постов для Telegram-канала магазина техники: короткий разбор характеристик и инфографика 1080×1350, которую видно в ленте без открытия.">
+<meta property="og:title" content="Посты о технике с инфографикой">
+<meta property="og:description" content="Три примера постов о технике: текст для Telegram и инфографика 1080×1350, которую видно в ленте до открытия.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #070b10;
+    --bg-2: #0b121a;
+    --panel: #0d1621;
+    --line: rgba(255, 255, 255, .10);
+    --text: #eef4f8;
+    --muted: #9bafc0;
+    --dim: #6d8296;
+    --orange: #ff6b2c;
+    --cream: #f4ead8;
+    --mint: #9fe7c7;
+    --display: 'Unbounded', sans-serif;
+    --body: 'IBM Plex Sans', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background:
+      radial-gradient(900px 600px at 88% -10%, rgba(255, 107, 44, .16), transparent 70%),
+      linear-gradient(180deg, var(--bg-2), var(--bg) 46%);
+    background-attachment: fixed;
+    color: var(--text);
+    font-family: var(--body);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { width: min(1180px, 100% - 48px); margin: 0 auto; }
+  .mono { font-family: var(--mono); font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--dim); }
+
+  header { padding: 72px 0 56px; }
+  .brand { display: flex; gap: 14px; align-items: center; font-family: var(--display); font-weight: 800; letter-spacing: -.03em; }
+  .brand i { width: 12px; height: 12px; background: var(--orange); border-radius: 3px; display: block; }
+  h1 {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(34px, 5.4vw, 66px);
+    line-height: 1.02;
+    letter-spacing: -.04em;
+    margin: 28px 0 22px;
+  }
+  h1 span { color: var(--orange); }
+  .sub { max-width: 720px; color: var(--muted); font-size: clamp(17px, 2vw, 21px); }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 34px; }
+  .chip {
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, .04);
+    border-radius: 999px;
+    padding: 9px 18px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    letter-spacing: .08em;
+    color: var(--cream);
+  }
+  .chip b { color: var(--orange); font-weight: 500; }
+
+  section { padding: 12px 0 28px; }
+  .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; border-top: 1px solid var(--line); padding-top: 22px; margin-bottom: 34px; }
+  .section-head h2 { font-family: var(--display); font-weight: 600; font-size: clamp(20px, 2.4vw, 26px); letter-spacing: -.02em; }
+
+  .post {
+    display: grid;
+    grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+    gap: 34px;
+    align-items: start;
+    padding: 32px 0;
+    border-top: 1px solid var(--line);
+  }
+  .post:first-of-type { border-top: 0; padding-top: 0; }
+  .cover {
+    display: block;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    box-shadow: 0 24px 60px -30px rgba(0, 0, 0, .9);
+  }
+  .cover img { display: block; width: 100%; height: auto; }
+  .post-body { display: flex; flex-direction: column; gap: 18px; }
+  .post-num { color: var(--orange); }
+  .post h3 { font-family: var(--display); font-weight: 600; font-size: clamp(20px, 2.3vw, 25px); line-height: 1.2; letter-spacing: -.02em; }
+  .tg {
+    white-space: pre-wrap;
+    font-family: var(--body);
+    font-size: 16.5px;
+    color: #cbd8e3;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 22px 24px;
+    overflow: hidden;
+  }
+  .tg strong { color: var(--text); }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  button, .link {
+    font: inherit;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 999px;
+    padding: 11px 20px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--cream);
+    text-decoration: none;
+    transition: background .18s, border-color .18s, color .18s;
+  }
+  button:hover, .link:hover { border-color: var(--orange); color: #fff; }
+  button.done { background: var(--orange); border-color: var(--orange); color: #180c05; }
+
+  .how { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .how div { border: 1px solid var(--line); border-radius: 18px; padding: 22px 24px; background: rgba(255, 255, 255, .03); }
+  .how h4 { font-family: var(--display); font-weight: 600; font-size: 16px; margin-bottom: 8px; }
+  .how p { color: var(--muted); font-size: 15.5px; }
+
+  .cta { border: 1px solid rgba(255, 107, 44, .35); background: linear-gradient(160deg, rgba(255, 107, 44, .14), rgba(255, 107, 44, .04)); border-radius: 24px; padding: 36px; margin: 40px 0 0; display: flex; gap: 28px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+  .cta > div { flex: 1 1 460px; }
+  .cta h2 { font-family: var(--display); font-weight: 800; font-size: clamp(22px, 3vw, 30px); letter-spacing: -.03em; }
+  .cta p { color: var(--cream); opacity: .82; margin-top: 8px; }
+  footer { padding: 40px 0 64px; color: var(--dim); font-size: 14px; display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+  footer a { color: var(--cream); text-decoration: none; border-bottom: 1px solid rgba(255, 255, 255, .25); }
+
+  @media (max-width: 820px) {
+    .post { grid-template-columns: 1fr; gap: 22px; }
+    .tg { max-height: none; }
+    header { padding: 48px 0 34px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brand"><i></i>Владимир Анисимов</div>
+    <h1>Посты о технике,<br>которые <span>понятно читать</span></h1>
+    <p class="sub">Товар, характеристики, цена — и никакого «инновационного синергетического решения».
+      Короткий текст плюс инфографика, которую видно в ленте до открытия поста.</p>
+    <div class="chips">
+      <span class="chip">текст + инфографика</span>
+      <span class="chip"><b>1080×1350</b> · 4:5</span>
+      <span class="chip">разбор вместо рекламы</span>
+      <span class="chip">правки до публикации</span>
+      <span class="chip">исходники в репозитории</span>
+    </div>
+  </header>
+
+  <section>
+    <div class="section-head">
+      <h2>Примеры работ</h2>
+      <span class="mono">{{COUNT}}</span>
+    </div>
+
+{{POSTS}}
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2>Как устроен пост</h2>
+      <span class="mono">одна логика на каждый</span>
+    </div>
+    <div class="how">
+      <div>
+        <h4>Обещание в заголовке</h4>
+        <p>Читатель за 15 секунд понимает, что получит: какую цифру проверить и почему.</p>
+      </div>
+      <div>
+        <h4>Цифра → бытовой перевод</h4>
+        <p>Каждая характеристика объясняется через опыт: «полтора дня», «полчаса до 50%», «заедет под диван».</p>
+      </div>
+      <div>
+        <h4>Один совет перед покупкой</h4>
+        <p>Строка, ради которой пост сохраняют: что замерить, что сравнить, на что не смотреть.</p>
+      </div>
+      <div>
+        <h4>Инфографика в 4:5</h4>
+        <p>1080×1350, крупные цифры, максимум четыре карточки — читается в превью на телефоне.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <section>
+    <div class="section-head">
+      <h2>Что можно заказать</h2>
+      <span class="mono">кроме постов</span>
+    </div>
+    <div class="how">
+      <div>
+        <h4>Пост для Telegram</h4>
+        <p>Текст плюс инфографика 1080×1350: разбор товара, подборка, сравнение моделей.</p>
+      </div>
+      <div>
+        <h4>Карточка товара</h4>
+        <p>Заголовок, буллиты и характеристики для маркетплейса — без воды и дублей ключей.</p>
+      </div>
+      <div>
+        <h4>Текст для сайта</h4>
+        <p>Категория, страница услуги, блок вопросов-ответов. Пишу так, чтобы читали до конца.</p>
+      </div>
+      <div>
+        <h4>Только инфографика</h4>
+        <p>Обложки 4:5 и 16:9 по вашему брифу: цифры, сравнения, схемы. Текст ваш или мой.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2>Как проходит работа</h2>
+      <span class="mono">четыре шага</span>
+    </div>
+    <div class="how">
+      <div>
+        <h4>1. Бриф на пять минут</h4>
+        <p>Товар, канал, ссылка на образец и что нельзя писать. Остальное нахожу сам.</p>
+      </div>
+      <div>
+        <h4>2. Черновик</h4>
+        <p>Присылаю текст и картинку до публикации. Цифры сверяю с карточкой товара.</p>
+      </div>
+      <div>
+        <h4>3. Правки</h4>
+        <p>Меняю формулировки, цену, акценты. Пока не станет «да, это можно ставить».</p>
+      </div>
+      <div>
+        <h4>4. Файлы</h4>
+        <p>Готовый PNG, текст и исходник макета — чтобы цену можно было поменять без меня.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta">
+    <div>
+      <h2>Нужны посты, которые дочитывают</h2>
+      <p>Расскажите про товар и канал — соберу пробный пост: текст и картинку. Формат, объём и график обсудим под вашу задачу.</p>
+    </div>
+    <a class="link" href="mailto:vsend15@mail.ru?subject=Посты%20о%20технике">Написать на почту</a>
+  </div>
+
+  <footer>
+    <span>Владимир Анисимов · Красноярск · работаю по РФ</span>
+    <span><a href="https://github.com/r1aven15">github.com/r1aven15</a></span>
+  </footer>
+</div>
+
+<script>
+  document.querySelectorAll('button[data-copy]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var source = document.getElementById(btn.dataset.copy);
+      var text = source.innerText;
+      navigator.clipboard.writeText(text).then(function () {
+        var old = btn.textContent;
+        btn.textContent = 'Скопировано';
+        btn.classList.add('done');
+        setTimeout(function () {
+          btn.textContent = old;
+          btn.classList.remove('done');
+        }, 1600);
+      });
+    });
+  });
+</script>
+</body>
+</html>
