@@ -110,6 +110,7 @@ radar/                каналы и слова для поиска вакан�
 - Пачка откликов на день: `python3 scripts/daily.py` — три текста в `outbox/`.
 - Приём заказов ботом: `@Helping19_bot` (`scripts/bot_inbox.py`).
 - Kwork: готовые тексты кворков — [`kwork/listings.md`](kwork/listings.md).
+- Где держать бота включённым — [`pipeline/bot-hosting.md`](pipeline/bot-hosting.md).
 - Новый заказ: `python3 scripts/new_order.py "Имя клиента"` — папка в `orders/`
   с брифом и чек-листом.
 

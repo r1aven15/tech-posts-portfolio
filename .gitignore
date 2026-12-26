@@ -3,3 +3,4 @@ radar/latest.*
 radar/report-*.md
 __pycache__/
 outbox/
+bot.env
