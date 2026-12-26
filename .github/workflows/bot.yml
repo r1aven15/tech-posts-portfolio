@@ -1,0 +1,29 @@
+name: telegram-bot
+
+on:
+  workflow_dispatch:
+  schedule:
+    # перезапуск каждые 6 часов: GitHub держит job максимум 6 часов
+    - cron: "0 */6 * * *"
+
+concurrency:
+  group: telegram-bot
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  listen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Слушать Telegram
+        env:
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          BOT_STATELESS: "1"
+        run: python scripts/bot_inbox.py --minutes 335

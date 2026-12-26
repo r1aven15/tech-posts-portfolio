@@ -12,6 +12,7 @@ from __future__ import annotations
 import json
 import os
 import sys
+import time
 import urllib.request
 from datetime import date
 from pathlib import Path
@@ -60,6 +61,19 @@ DONE = """Готово. В сообщении — текст, ниже — ка�
 REFUSE = """Спасибо, что написали. По этому объёму и срокам я не смогу сделать хорошо,
 поэтому не берусь. Если понадобится разбор техники позже — пишите, буду рад."""
 
+ORDER_ECHO = """Принял. Сообщение сохранено в этом чате, чтобы не потерялось:
+
+{text}
+
+Что уточнить у клиента:
+1. ссылка на товар или характеристики;
+2. канал, куда публикуем;
+3. дедлайн;
+4. что нельзя писать.
+
+Примеры подачи: {portfolio}
+Первый пост делаю бесплатно."""
+
 ORDER_SAVED = """Принял, заказ сохранён: {folder}
 
 Чтобы я начал, пришли одним сообщением:
@@ -86,8 +100,14 @@ def make_order(text: str, sender: str = "клиент") -> Path:
     return folder
 
 
+SESSION_ORDERS = {"count": 0}
+
+
 def count_orders() -> int:
     return len([p for p in ORDERS.glob("*") if p.is_dir()]) if ORDERS.exists() else 0
+
+
+STATELESS = os.environ.get("BOT_STATELESS") == "1"
 
 
 def answer(text: str, sender: str = "клиент") -> str:
@@ -104,7 +124,12 @@ def answer(text: str, sender: str = "клиент") -> str:
     if command == "/refuse":
         return REFUSE
     if command == "/orders":
+        if STATELESS:
+            return f"Заказов в этой сессии: {SESSION_ORDERS['count']}"
         return f"Заказов в папке orders: {count_orders()}"
+    if STATELESS:
+        SESSION_ORDERS["count"] += 1
+        return ORDER_ECHO.format(text=text[:1500], portfolio=PORTFOLIO)
     folder = make_order(text, sender)
     return ORDER_SAVED.format(folder=folder.relative_to(ROOT), portfolio=PORTFOLIO)
 
@@ -138,9 +163,14 @@ def main() -> None:
     if not token:
         raise SystemExit("нужен TG_BOT_TOKEN от @BotFather")
 
+    minutes = 0
+    if "--minutes" in sys.argv:
+        minutes = int(sys.argv[sys.argv.index("--minutes") + 1])
+    deadline = time.monotonic() + minutes * 60 if minutes else None
+
     offset = 0
-    print("бот слушает")
-    while True:
+    print(f"бот слушает{' ' + str(minutes) + ' минут' if minutes else ''}", flush=True)
+    while deadline is None or time.monotonic() < deadline:
         try:
             updates = api(token, "getUpdates", {"offset": offset, "timeout": 50})
         except Exception as error:  # сеть отвалилась — ждём и пробуем снова
@@ -151,7 +181,7 @@ def main() -> None:
             chat_id, reply = handle(update)
             if chat_id and reply:
                 api(token, "sendMessage", {"chat_id": chat_id, "text": reply})
-                print("ответ отправлен:", reply.splitlines()[0][:60])
+                print("ответ отправлен:", reply.splitlines()[0][:60], flush=True)
 
 
 if __name__ == "__main__":
