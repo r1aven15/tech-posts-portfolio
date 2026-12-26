@@ -107,7 +107,7 @@ radar/                каналы и слова для поиска вакан�
 - Поиск вакансий: `python3 scripts/radar.py` — читает публичные Telegram-каналы
   из `radar/channels.txt`, отбирает по словам из `radar/keywords.txt`, кладёт отчёт
   в `radar/latest.md`, данные в `radar/latest.json`, панель — `radar/panel.html`.
-- Отклик под вакансию: `python3 scripts/make_reply.py 1` — текст в `outbox/`.
+- Пачка откликов на день: `python3 scripts/daily.py` — три текста в `outbox/`.
 - Приём заказов ботом: `TG_BOT_TOKEN=... python3 scripts/bot_inbox.py`.
 - Новый заказ: `python3 scripts/new_order.py "Имя клиента"` — папка в `orders/`
   с брифом и чек-листом.
