@@ -4,3 +4,6 @@ radar/report-*.md
 __pycache__/
 outbox/
 bot.env
+
+# присланные таблицы и черновики
+*.xlsx
