@@ -11,21 +11,23 @@ POSTS = ROOT / "posts"
 TEMPLATE = ROOT / "assets" / "gallery.template.html"
 README = ROOT / "README.md"
 
-HERO = """<figure><img src="posts/{first}/cover.png" alt="Инфографика: пример {first}"></figure>
-      <figure><img src="posts/{second}/cover.png" alt="Инфографика: пример {second}"></figure>"""
-
-CARD = """    <article class="post" id="post-{num}">
-      <a class="cover" href="posts/{slug}/cover.png">
-        <img src="posts/{slug}/cover.png" alt="Инфографика: {title_attr}" loading="lazy">
+CARD = """    <article class="work" id="work-{num}">
+      <a class="work-cover" href="posts/{slug}/cover.png">
+        <img src="posts/{slug}/cover.png" alt="Инфографика: {title_attr}" loading="lazy" width="1080" height="1350">
       </a>
-      <div class="post-body">
-        <span class="mono post-num">{num} · {tag}</span>
+      <div class="work-body">
+        <p class="work-tag">{tag}</p>
         <h3>{title}</h3>
-        <pre class="tg" id="text-{num}">{body}</pre>
-        <div class="actions">
-          <button data-copy="text-{num}">Скопировать текст</button>
-          <button data-more="post-{num}">Читать текст</button>
-          <a class="link" href="posts/{slug}/post.md">Открыть .md</a>
+        <dl class="work-cells">
+          <div><dt>формат</dt><dd>1080×1350</dd></div>
+          <div><dt>в комплекте</dt><dd>png + текст</dd></div>
+          <div><dt>тип</dt><dd>инфографика</dd></div>
+        </dl>
+        <div class="work-text" id="text-{num}">{body}</div>
+        <div class="work-actions">
+          <button type="button" data-copy="text-{num}">скопировать текст</button>
+          <button type="button" data-expand="work-{num}" aria-expanded="false" aria-controls="text-{num}">читать текст</button>
+          <a href="posts/{slug}/post.md">открыть .md</a>
         </div>
       </div>
     </article>"""
@@ -101,11 +103,6 @@ def main() -> None:
         )
 
     page = TEMPLATE.read_text(encoding="utf-8")
-    hero = HERO.format(
-        first=posts[0]["slug"],
-        second=posts[2]["slug"] if len(posts) > 2 else posts[-1]["slug"],
-    )
-    page = page.replace("{{HERO}}", hero)
     page = page.replace("{{POSTS}}", "\n\n".join(cards))
     page = page.replace("{{COUNT}}", f"{len(posts)} {plural(len(posts))}")
     (ROOT / "index.html").write_text(page, encoding="utf-8")

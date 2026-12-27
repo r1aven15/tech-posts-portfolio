@@ -4,326 +4,274 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Посты о технике с инфографикой — портфолио Владимира Анисимова</title>
-<meta name="description" content="Примеры постов для Telegram-канала магазина техники: короткий разбор характеристик и инфографика 1080×1350, которую видно в ленте без открытия.">
+<meta name="description" content="Примеры постов для Telegram-канала магазина техники: разбор характеристик и инфографика 1080×1350, которую видно в ленте без открытия поста.">
 <meta property="og:title" content="Посты о технике с инфографикой">
-<meta property="og:description" content="Три примера постов о технике: текст для Telegram и инфографика 1080×1350, которую видно в ленте до открытия.">
+<meta property="og:description" content="Текст и инфографика 1080×1350: разбор характеристик вместо пересказа карточки товара.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff6b2c'/%3E%3C/svg%3E">
 <meta property="og:image" content="posts/01-smartphone/cover.png">
-<meta name="theme-color" content="#07090d">
+<meta name="theme-color" content="#101215">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23d8401c'/%3E%3Crect x='9' y='9' width='14' height='14' fill='%23f4f1ea'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,300;0,7..72,400;0,7..72,600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #070b10;
-    --bg-2: #0b121a;
-    --panel: #0d1621;
-    --line: rgba(255, 255, 255, .10);
-    --text: #eef4f8;
-    --muted: #9bafc0;
-    --dim: #6d8296;
-    --orange: #ff6b2c;
-    --cream: #f4ead8;
-    --mint: #9fe7c7;
-    --display: 'Unbounded', sans-serif;
-    --body: 'IBM Plex Sans', sans-serif;
-    --mono: 'IBM Plex Mono', monospace;
+    --ink: #101215;
+    --ink-2: #171a1f;
+    --paper: #f2eee4;
+    --paper-2: #e7e1d3;
+    --text: #f2eee4;
+    --muted: #a8a49b;
+    --dim: #7d7a73;
+    --signal: #d8401c;
+    --rule: rgba(242, 238, 228, .16);
+    --rule-strong: rgba(242, 238, 228, .32);
+    --rule-paper: rgba(16, 18, 21, .18);
+    --display: 'Literata', Georgia, serif;
+    --data: 'IBM Plex Mono', ui-monospace, monospace;
   }
+
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body {
-    background:
-      radial-gradient(900px 600px at 88% -10%, rgba(255, 107, 44, .16), transparent 70%),
-      linear-gradient(180deg, var(--bg-2), var(--bg) 46%);
-    background-attachment: fixed;
+    background: var(--ink);
     color: var(--text);
-    font-family: var(--body);
-    line-height: 1.55;
+    font-family: var(--display);
+    font-size: 17px;
+    line-height: 1.66;
+    font-weight: 400;
     -webkit-font-smoothing: antialiased;
   }
-  .wrap { width: min(1180px, 100% - 48px); margin: 0 auto; }
-  .mono { font-family: var(--mono); font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--dim); }
-
-  header { padding: 72px 0 56px; }
-  .brand { display: flex; gap: 14px; align-items: center; font-family: var(--display); font-weight: 800; letter-spacing: -.03em; }
-  .brand i { width: 12px; height: 12px; background: var(--orange); border-radius: 3px; display: block; }
-  h1 {
-    font-family: var(--display);
-    font-weight: 800;
-    font-size: clamp(34px, 5.4vw, 66px);
-    line-height: 1.02;
-    letter-spacing: -.04em;
-    margin: 28px 0 22px;
-  }
-  h1 span { color: var(--orange); }
-  .sub { max-width: 720px; color: var(--muted); font-size: clamp(17px, 2vw, 21px); }
-  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 34px; }
-  .honest {
-    margin-top: 30px;
-    max-width: 760px;
-    border-left: 4px solid var(--orange);
-    padding: 2px 0 2px 20px;
-    color: var(--muted);
-    font-size: 16.5px;
-    line-height: 1.6;
-  }
-  .honest b { color: var(--cream); }
-  .chip {
-    border: 1px solid var(--line);
-    background: rgba(255, 255, 255, .04);
-    border-radius: 999px;
-    padding: 9px 18px;
-    font-family: var(--mono);
-    font-size: 12.5px;
-    letter-spacing: .08em;
-    color: var(--cream);
-  }
-  .chip b { color: var(--orange); font-weight: 500; }
-
-  section { padding: 34px 0 28px; }
-  .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; border-top: 1px solid var(--line); padding-top: 22px; margin-bottom: 34px; }
-  .section-head h2 { font-family: var(--display); font-weight: 600; font-size: clamp(20px, 2.4vw, 26px); letter-spacing: -.02em; }
-
-  .post {
-    display: grid;
-    grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
-    gap: 34px;
-    align-items: start;
-    padding: 32px 0;
-    border-top: 1px solid var(--line);
-  }
-  .post:first-of-type { border-top: 0; padding-top: 0; }
-  .cover {
-    display: block;
-    border-radius: 20px;
-    overflow: hidden;
-    border: 1px solid var(--line);
-    background: var(--panel);
-    box-shadow: 0 24px 60px -30px rgba(0, 0, 0, .9);
-  }
-  .cover img { display: block; width: 100%; height: auto; }
-  .post-body { display: flex; flex-direction: column; gap: 18px; }
-  .post-num { color: var(--orange); }
-  .post h3 { font-family: var(--display); font-weight: 600; font-size: clamp(20px, 2.3vw, 25px); line-height: 1.2; letter-spacing: -.02em; }
-  .tg {
-    white-space: pre-wrap;
-    font-family: var(--body);
-    font-size: 16.5px;
-    color: #cbd8e3;
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 18px;
-    padding: 22px 24px;
-    overflow: hidden;
-  }
-  .tg strong { color: var(--text); }
-  .actions { display: flex; gap: 12px; flex-wrap: wrap; }
-  button, .link {
-    font: inherit;
-    font-family: var(--mono);
-    font-size: 12.5px;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-    cursor: pointer;
-    border-radius: 999px;
-    padding: 11px 20px;
-    border: 1px solid var(--line);
-    background: transparent;
-    color: var(--cream);
-    text-decoration: none;
-    transition: background .18s, border-color .18s, color .18s;
-  }
-  button:hover, .link:hover { border-color: var(--orange); color: #fff; }
-  button.done { background: var(--orange); border-color: var(--orange); color: #180c05; }
-
-  .how { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
-  .how div { border: 1px solid var(--line); border-radius: 18px; padding: 22px 24px; background: rgba(255, 255, 255, .03); }
-  .how h4 { font-family: var(--display); font-weight: 600; font-size: 16px; margin-bottom: 8px; }
-  .how p { color: var(--muted); font-size: 15.5px; }
-
-  .cta { border: 1px solid rgba(255, 107, 44, .35); background: linear-gradient(160deg, rgba(255, 107, 44, .14), rgba(255, 107, 44, .04)); border-radius: 24px; padding: 36px; margin: 40px 0 0; display: flex; gap: 28px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
-  .cta > div { flex: 1 1 460px; }
-  .cta h2 { font-family: var(--display); font-weight: 800; font-size: clamp(22px, 3vw, 30px); letter-spacing: -.03em; }
-  .cta p { color: var(--cream); opacity: .82; margin-top: 8px; }
-  footer { padding: 40px 0 64px; color: var(--dim); font-size: 14px; display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
-  footer a { color: var(--cream); text-decoration: none; border-bottom: 1px solid rgba(255, 255, 255, .25); }
-
-  @media (max-width: 820px) {
-    .post { grid-template-columns: 1fr; gap: 22px; }
-    .tg { max-height: none; }
-    header { padding: 48px 0 34px; }
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    pointer-events: none;
+    opacity: .26;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.38'/%3E%3C/svg%3E");
+    mix-blend-mode: overlay;
   }
 
-  /* ── обновление: панель, герой, сетка работ, светлая полоса ── */
-  .topbar { position: sticky; top: 0; z-index: 50; backdrop-filter: blur(18px);
-    background: rgba(7, 9, 13, .76); border-bottom: 1px solid var(--line); }
-  .topbar-in { display: flex; align-items: center; gap: 24px; height: 64px; }
-  .topbar .brand { font-size: 15px; }
-  .nav { display: flex; gap: 22px; margin-left: auto; }
-  .nav a { font-size: 14px; color: var(--muted); text-decoration: none; }
-  .nav a:hover { color: var(--text); }
-  .topbar .btn { font-family: var(--body); font-size: 14px; letter-spacing: 0; text-transform: none;
-    background: var(--orange); border-color: var(--orange); color: #150a05; padding: 10px 20px; }
-  .topbar .btn:hover { color: #150a05; box-shadow: 0 10px 28px rgba(255, 107, 44, .35); }
+  .wrap { width: min(1160px, 100% - 48px); margin: 0 auto; }
+  .data { font-family: var(--data); font-size: 12px; letter-spacing: .02em; }
+  .skip {
+    position: absolute; left: -9999px; top: 0; z-index: 100;
+    background: var(--signal); color: #fff; padding: 10px 16px;
+  }
+  .skip:focus { left: 12px; top: 12px; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
+  h1, h2, h3 { font-weight: 600; letter-spacing: -.018em; }
+  .anchor { scroll-margin-top: 92px; }
 
-  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 999px;
-    border: 1px solid rgba(255,255,255,.18); color: var(--text); text-decoration: none;
-    font-family: var(--body); font-size: 15px; background: rgba(255,255,255,.03);
-    transition: transform .2s, border-color .2s, color .2s, box-shadow .2s; }
-  .btn:hover { transform: translateY(-2px); border-color: var(--orange); color: #fff; }
-  .btn-accent { background: var(--orange); border-color: var(--orange); color: #150a05; font-weight: 600; }
-  .btn-accent:hover { color: #150a05; box-shadow: 0 12px 30px rgba(255,107,44,.35); }
+  /* шапка */
+  .top { position: sticky; top: 0; z-index: 40; background: rgba(16, 18, 21, .92); backdrop-filter: blur(14px); border-bottom: 1px solid var(--rule); }
+  .top-in { display: flex; align-items: center; gap: 26px; height: 62px; }
+  .who { display: flex; align-items: baseline; gap: 12px; text-decoration: none; }
+  .who b { font-weight: 500; font-size: 17px; letter-spacing: -.02em; }
+  .who span { font-family: var(--data); font-size: 11px; color: var(--dim); }
+  .top nav { margin-left: auto; display: flex; gap: 20px; }
+  .top nav a { font-family: var(--data); font-size: 12px; color: var(--muted); text-decoration: none; border-bottom: 1px solid transparent; padding-bottom: 2px; }
+  .top nav a:hover { color: var(--text); border-color: var(--signal); }
 
-  header.hero { display: grid; grid-template-columns: 1.12fr .88fr; gap: 44px; align-items: center; padding: 72px 0 44px; }
-  .hero-text { max-width: 620px; }
-  .hero-text h1 { font-size: clamp(34px, 4.3vw, 56px); }
-  .hero-text h1 { margin-top: 22px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 12px 20px; border: 1px solid var(--rule-strong);
+    font-family: var(--data); font-size: 13px; text-decoration: none;
+    background: transparent; color: var(--text); cursor: pointer;
+    transition: background .18s, color .18s, border-color .18s;
+  }
+  .btn:hover { border-color: var(--text); }
+  .btn-solid { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+  .btn-solid:hover { background: var(--signal); border-color: var(--signal); color: #fff; }
+
+  /* первый экран: паспорт изделия */
+  .hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: 64px; padding: 76px 0 60px; align-items: start; }
+  .hero h1 { font-size: clamp(36px, 4.4vw, 58px); line-height: 1.06; font-weight: 600; }
+  .hero h1 small { display: block; font-size: .40em; font-weight: 400; color: var(--muted); line-height: 1.4; margin-top: 18px; letter-spacing: -.01em; }
+  .hero-lead { margin-top: 26px; max-width: 34em; color: var(--muted); font-size: 18px; }
+
+  .specs { margin-top: 34px; border-top: 1px solid var(--rule); }
+  .specs div { display: flex; align-items: baseline; gap: 10px; padding: 11px 0; border-bottom: 1px solid var(--rule); }
+  .specs dt { font-family: var(--data); font-size: 12px; color: var(--dim); white-space: nowrap; }
+  .specs .lead-dots { flex: 1; border-bottom: 1px dotted var(--rule-strong); transform: translateY(-3px); }
+  .specs dd { font-size: 16px; text-align: right; }
   .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
-  .hero-actions .btn { font-family: var(--body); font-size: 15px; letter-spacing: 0; text-transform: none; padding: 13px 24px; }
-  .hero-actions .btn-accent { background: var(--orange); border-color: var(--orange); color: #150a05; }
-  .hero-actions .btn-accent:hover { color: #150a05; }
-  .collage { position: relative; height: 440px; }
-  .collage figure { position: absolute; width: 57%; border-radius: 16px; overflow: hidden;
-    border: 1px solid rgba(255,255,255,.14); box-shadow: 0 34px 70px rgba(0,0,0,.6);
-    transition: transform .5s cubic-bezier(.2,.8,.2,1); }
-  .collage img { width: 100%; display: block; }
-  .collage figure:nth-child(1) { top: 0; left: 0; transform: rotate(-5deg); }
-  .collage figure:nth-child(2) { bottom: 0; right: 0; transform: rotate(4deg); }
-  .collage figure:nth-child(1) { width: 55%; }
-  .collage figure:nth-child(2) { width: 55%; }
-  .collage:hover figure:nth-child(1) { transform: rotate(-7deg) translateY(-8px); }
-  .collage:hover figure:nth-child(2) { transform: rotate(6deg) translateY(8px); }
 
-  .stats { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line); margin-bottom: 0; }
-  .stats div { padding: 22px 22px; border-right: 1px solid var(--line); }
-  .stats div:last-child { border-right: none; }
-  .stats b { display: block; font-family: var(--display); font-size: 24px; letter-spacing: -.03em; margin-bottom: 2px; }
-  .stats span { color: var(--dim); font-size: 14px; }
-
-  .works { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
-  .works .post { grid-template-columns: 1fr; gap: 16px; padding: 20px; border: 1px solid var(--line);
-    border-radius: 20px; background: linear-gradient(160deg, var(--panel), #0a1118);
-    border-top: 1px solid var(--line); transition: transform .3s, border-color .3s, box-shadow .3s; }
-  .works .post:hover { transform: translateY(-4px); border-color: rgba(255,255,255,.18);
-    box-shadow: 0 26px 60px rgba(0,0,0,.45); }
-  .works .post:first-of-type { grid-column: 1 / -1; grid-template-columns: 400px 1fr;
-    align-items: start; padding: 24px; border-top: 1px solid var(--line); }
-  .works .post:nth-of-type(even):last-of-type { grid-column: 1 / -1; grid-template-columns: 400px 1fr;
-    align-items: start; }
-  .works .post h3 { font-size: 20px; }
-  .works .post:first-of-type h3 { font-size: 26px; }
-  .works .post .tg { font-size: 15.5px; padding: 18px 20px; max-height: 170px; position: relative;
-    mask-image: linear-gradient(180deg, #000 66%, transparent 100%); }
-  .works .post:first-of-type .tg { max-height: 300px; }
-  .works .post.open .tg { max-height: none; mask-image: none; }
-  .works .post .actions { margin-top: auto; }
-  .works .post button, .works .post .link { font-size: 11.5px; padding: 9px 16px; }
-
-  .paper { background: var(--cream); color: #14100c; padding: 72px 0; margin: 44px 0; }
-  .paper .wrap-inner { width: min(1180px, 100% - 44px); margin: 0 auto; }
-  .paper .section-head { border-top: 0; padding-top: 0; }
-  .paper .section-head h2 { color: #14100c; }
-  .paper .mono { color: #8a7862; }
-  .paper .how div { background: rgba(20,16,12,.04); border-color: rgba(20,16,12,.14); }
-  .paper .how h4 { color: #14100c; }
-  .paper .how p { color: #5c4f40; }
-  .paper .note { margin-top: 28px; font-size: 15px; color: #5c4f40; border-left: 3px solid var(--orange);
-    padding-left: 16px; max-width: 62ch; }
-
-  .honest-wrap { border: 1px solid rgba(255, 107, 44, .32); border-radius: 22px; padding: 34px 36px;
-    background: linear-gradient(140deg, rgba(255,107,44,.10), rgba(255,107,44,.02)); margin: 8px 0 40px; }
-  .honest-wrap .mono { margin-bottom: 12px; display: block; }
-  .honest-wrap p { color: #dfd6cb; font-size: 16.5px; max-width: 78ch; }
-  .honest-wrap p + p { margin-top: 10px; }
-
-  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
-  .reveal.in { opacity: 1; transform: none; }
-  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
-
-  @media (max-width: 1080px) {
-    header.hero { grid-template-columns: 1fr; gap: 36px; }
-    .collage { height: 360px; max-width: 500px; }
-    .works { grid-template-columns: 1fr; }
-    .works .post, .works .post:first-of-type { grid-template-columns: 260px 1fr; }
-    .stats { grid-template-columns: repeat(2, 1fr); }
-    .stats div:nth-child(2) { border-right: none; }
-    .stats div:nth-child(1), .stats div:nth-child(2) { border-bottom: 1px solid var(--line); }
+  /* шильдик */
+  .plate { position: relative; border: 1px solid var(--rule-strong); background: linear-gradient(160deg, #1b1e23, #121418); padding: 26px; }
+  .plate::before, .plate::after {
+    content: ""; position: absolute; width: 9px; height: 9px; border-radius: 50%;
+    background: #2b2f36; box-shadow: inset 0 1px 0 rgba(255,255,255,.35);
   }
-  @media (max-width: 780px) {
-    .nav { display: none; }
-    .topbar-in { justify-content: space-between; }
-    header.hero { padding: 46px 0 32px; }
-    .works .post, .works .post:first-of-type { grid-template-columns: 1fr; padding: 16px; }
-    .works .post:first-of-type h3 { font-size: 21px; }
-    .paper { padding: 48px 0; }
-    .honest-wrap { padding: 24px; }
+  .plate::before { top: 12px; left: 12px; }
+  .plate::after { bottom: 12px; right: 12px; }
+  .plate-row { display: flex; justify-content: space-between; gap: 14px; padding: 7px 0; border-bottom: 1px dashed rgba(242,238,228,.18); }
+  .plate-row:last-of-type { border-bottom: 0; }
+  .plate-row span:first-child { font-family: var(--data); font-size: 11px; color: var(--dim); }
+  .plate-row span:last-child { font-family: var(--data); font-size: 11px; color: var(--text); }
+  .plate-shot { margin-top: 20px; border: 1px solid var(--rule); overflow: hidden; }
+  .plate-shot img { display: block; width: 100%; height: auto; max-height: 340px; object-fit: cover; object-position: top center; }
+  .plate figcaption { margin-top: 10px; font-family: var(--data); font-size: 11px; color: var(--dim); }
+
+  /* каталог работ */
+  .band { border-top: 1px solid var(--rule); padding: 56px 0 20px; }
+  .band-head { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; margin-bottom: 8px; }
+  .band-head h2 { font-size: clamp(24px, 2.6vw, 32px); }
+  .band-head p { font-family: var(--data); font-size: 12px; color: var(--dim); }
+
+  .work { display: grid; grid-template-columns: 196px 1fr; gap: 34px; padding: 30px 0; border-bottom: 1px solid var(--rule); align-items: start; }
+  .work:first-of-type { grid-template-columns: 300px 1fr; }
+  .work-cover { display: block; border: 1px solid var(--rule); overflow: hidden; background: #000; }
+  .work-cover img { display: block; width: 100%; height: auto; transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+  .work:hover .work-cover img { transform: scale(1.025); }
+  .work-body { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .work-tag { font-family: var(--data); font-size: 11px; color: var(--signal); }
+  .work h3 { font-size: 21px; line-height: 1.24; }
+  .work:first-of-type h3 { font-size: 28px; }
+  .work-cells { display: flex; flex-wrap: wrap; gap: 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+  .work-cells div { padding: 9px 18px 9px 0; margin-right: 18px; border-right: 1px solid var(--rule); }
+  .work-cells div:last-child { border-right: 0; margin-right: 0; }
+  .work-cells dt { font-family: var(--data); font-size: 10.5px; color: var(--dim); }
+  .work-cells dd { font-size: 14.5px; }
+  .work-text { white-space: pre-wrap; color: #d7d2c7; font-size: 15.5px; max-height: 120px; overflow: hidden; position: relative; mask-image: linear-gradient(180deg, #000 70%, transparent 100%); }
+  .work.expanded .work-text { max-height: none; mask-image: none; }
+  .work-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+  .work-actions button, .work-actions a {
+    font-family: var(--data); font-size: 12px; padding: 8px 14px;
+    border: 1px solid var(--rule-strong); background: transparent; color: var(--text);
+    text-decoration: none; cursor: pointer; transition: border-color .18s, color .18s;
+  }
+  .work-actions button:hover, .work-actions a:hover { border-color: var(--signal); color: var(--signal); }
+  .work-actions button[aria-expanded="true"] { border-color: var(--signal); color: var(--signal); }
+
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+  /* бланк: как идёт работа */
+  .paper { background: var(--paper); color: var(--ink); padding: 74px 0; margin-top: 56px; }
+  .paper .band-head p { color: #6b665c; }
+  .paper h2 { color: var(--ink); }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 26px; border-top: 1px solid var(--rule-paper); }
+  .step { padding: 22px 22px 22px 0; border-right: 1px solid var(--rule-paper); }
+  .step:last-child { border-right: 0; padding-right: 0; }
+  .step-num { font-family: var(--data); font-size: 11px; color: var(--signal); display: block; margin-bottom: 10px; }
+  .step b { display: block; font-weight: 500; font-size: 17px; margin-bottom: 6px; }
+  .step p { font-size: 15px; color: #514c43; }
+  .paper-note { margin-top: 30px; padding: 18px 20px; border: 1px dashed var(--rule-paper); font-size: 15px; color: #514c43; max-width: 62ch; }
+
+  /* заявка */
+  .order { display: grid; grid-template-columns: 1.1fr auto; gap: 40px; align-items: end; padding: 64px 0 0; }
+  .order h2 { font-size: clamp(24px, 3vw, 34px); line-height: 1.14; }
+  .order p { color: var(--muted); margin-top: 14px; max-width: 44ch; }
+  .order-actions { display: flex; flex-direction: column; gap: 10px; min-width: 240px; }
+
+  footer { margin-top: 60px; border-top: 1px solid var(--rule); padding: 24px 0 44px; display: flex; justify-content: space-between; gap: 16px; font-family: var(--data); font-size: 11.5px; color: var(--dim); }
+  footer a { text-decoration: none; border-bottom: 1px solid var(--rule-strong); }
+  footer a:hover { color: var(--signal); }
+
+  .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.8,.2,1); }
+  .reveal.shown { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .work-cover img { transition: none; }
+  }
+
+  @media (max-width: 1000px) {
+    .hero { grid-template-columns: 1fr; gap: 40px; padding: 54px 0 44px; }
+    .plate { max-width: 460px; }
+    .work, .work:first-of-type { grid-template-columns: 200px 1fr; gap: 24px; }
+    .steps { grid-template-columns: repeat(2, 1fr); }
+    .step:nth-child(2) { border-right: 0; }
+    .order { grid-template-columns: 1fr; align-items: start; }
+    .order-actions { flex-direction: row; flex-wrap: wrap; }
+  }
+  @media (max-width: 720px) {
+    .wrap { width: min(1160px, 100% - 32px); }
+    .top nav { display: none; }
+    .top-in { justify-content: space-between; }
+    .work, .work:first-of-type { grid-template-columns: 1fr; gap: 18px; }
+    .work h3, .work:first-of-type h3 { font-size: 20px; }
+    .work-text { font-size: 15px; max-height: 100px; }
+    .steps { grid-template-columns: 1fr; }
+    .step { border-right: 0; border-bottom: 1px solid var(--rule-paper); padding: 18px 0; }
+    .step:last-child { border-bottom: 0; }
+    footer { flex-direction: column; }
   }
 </style>
 </head>
 <body>
-<div class="topbar">
-  <div class="wrap topbar-in">
-    <div class="brand"><i></i>Владимир Анисимов</div>
-    <nav class="nav">
-      <a href="#works">Работы</a>
-      <a href="#what">Что входит</a>
-      <a href="#process">Как работаю</a>
+<a class="skip" href="#main">Перейти к работам</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="who" href="#top"><b>Владимир Анисимов</b><span>Красноярск</span></a>
+    <nav>
+      <a href="#works">работы</a>
+      <a href="#process">порядок работы</a>
+      <a href="#contact">написать</a>
     </nav>
-    <a class="btn" href="#contact">Написать</a>
   </div>
-</div>
+</header>
 
-<div class="wrap">
+<main id="main">
+  <div class="wrap" id="top">
+    <section class="hero">
+      <div>
+        <h1>Посты о технике с инфографикой
+          <small>Разбор характеристик для Telegram-канала магазина: текст плюс картинка
+          1080×1350, которую видно в ленте, не открывая пост.</small>
+        </h1>
+        <p class="hero-lead">Пишу про цифры, которые человек почувствует: «полтора дня
+        без розетки» вместо «5500 мА·ч». Каждую характеристику сверяю с карточкой товара.</p>
 
-  <header class="hero">
-    <div class="hero-text">
-    <h1>Посты о технике,<br>которые <span>понятно читать</span></h1>
-    <p class="sub">Товар, характеристики, цена — и никакого «инновационного синергетического решения».
-      Короткий текст плюс инфографика, которую видно в ленте до открытия поста.</p>
-    <div class="chips">
-      <span class="chip">текст + инфографика</span>
-      <span class="chip"><b>1080×1350</b> · 4:5</span>
-      <span class="chip">разбор вместо рекламы</span>
-      <span class="chip">правки до публикации</span>
-      <span class="chip">исходники в репозитории</span>
-    </div>
-    <p class="honest"><b>Честно:</b> я начинающий фрилансер и хочу перейти на удалёнку,
-      поэтому делаю аккуратно и не беру больше, чем успеваю. Работаю с ИИ — структуру
-      и промпты задаю сам, каждую цифру сверяю с карточкой товара, текст вычитываю
-      руками. Черновик от нейросети без проверки не отдаю.</p>
-      <div class="hero-actions">
-        <a class="btn btn-accent" href="#contact">Заказать пробный пост</a>
-        <a class="btn" href="#works">Смотреть примеры</a>
+        <dl class="specs">
+          <div><dt>что делаю</dt><span class="lead-dots"></span><dd>текст и инфографика</dd></div>
+          <div><dt>формат</dt><span class="lead-dots"></span><dd>1080×1350, 4:5</dd></div>
+          <div><dt>срок на пост</dt><span class="lead-dots"></span><dd>1–2 дня</dd></div>
+          <div><dt>первый пост</dt><span class="lead-dots"></span><dd>бесплатно</dd></div>
+        </dl>
+
+        <div class="hero-actions">
+          <a class="btn btn-solid" href="#contact">Заказать пробный пост</a>
+          <a class="btn" href="#works">Смотреть работы</a>
+        </div>
       </div>
-    </div>
-    <div class="collage"><figure><img src="posts/01-smartphone/cover.png" alt="Инфографика: пример 01-smartphone"></figure>
-      <figure><img src="posts/03-robot-vacuum/cover.png" alt="Инфографика: пример 03-robot-vacuum"></figure></div>
-  </header>
 
-  <div class="stats">
-    <div><b>6 примеров</b><span>работ в портфолио</span></div>
-    <div><b>4:5</b><span>формат инфографики</span></div>
-    <div><b>1–2 дня</b><span>на один пост</span></div>
-    <div><b>бесплатно</b><span>первый пост для канала</span></div>
+      <figure class="plate">
+        <div class="plate-row"><span>изделие</span><span>пост + инфографика</span></div>
+        <div class="plate-row"><span>носитель</span><span>telegram-канал</span></div>
+        <div class="plate-row"><span>размер</span><span>1080 × 1350 px</span></div>
+        <div class="plate-row"><span>в комплекте</span><span>png, текст, макет</span></div>
+        <div class="plate-shot">
+          <img src="posts/01-smartphone/cover.png" alt="Пример инфографики: смартфон, четыре ключевые характеристики" width="1080" height="1350">
+        </div>
+        <figcaption>образец 01 — смартфон</figcaption>
+      </figure>
+    </section>
   </div>
 
-  <section>
-    <div class="section-head">
-      <h2>Примеры работ</h2>
-      <span class="mono">6 примеров</span>
-    </div>
-
-<div class="works">
-    <article class="post" id="post-01">
-      <a class="cover" href="posts/01-smartphone/cover.png">
-        <img src="posts/01-smartphone/cover.png" alt="Инфографика: Смартфон за 30 000 ₽: четыре цифры, которые вы почувствуете каждый день" loading="lazy">
+  <div class="wrap">
+    <section class="band" id="works">
+      <div class="band-head">
+        <h2>Работы</h2>
+        <p>6 примеров</p>
+      </div>
+    <article class="work" id="work-01">
+      <a class="work-cover" href="posts/01-smartphone/cover.png">
+        <img src="posts/01-smartphone/cover.png" alt="Инфографика: Смартфон за 30 000 ₽: четыре цифры, которые вы почувствуете каждый день" loading="lazy" width="1080" height="1350">
       </a>
-      <div class="post-body">
-        <span class="mono post-num">01 · смартфон</span>
+      <div class="work-body">
+        <p class="work-tag">смартфон</p>
         <h3>Смартфон за 30 000 ₽: четыре цифры, которые вы почувствуете каждый день</h3>
-        <pre class="tg" id="text-01">В характеристиках телефона десятки строк. На то, как вы пользуетесь им каждый день,
+        <dl class="work-cells">
+          <div><dt>формат</dt><dd>1080×1350</dd></div>
+          <div><dt>в комплекте</dt><dd>png + текст</dd></div>
+          <div><dt>тип</dt><dd>инфографика</dd></div>
+        </dl>
+        <div class="work-text" id="text-01">В характеристиках телефона десятки строк. На то, как вы пользуетесь им каждый день,
 влияют четыре.
 
 <b>Батарея 5500 мА·ч</b>
@@ -342,23 +290,28 @@
 Кому подойдёт: тем, кто весь день в мессенджерах, картах и камере и не хочет заряжать
 телефон дважды.
 
-Nova X5 — 29 990 ₽, в наличии. Доставка по городу за день.</pre>
-        <div class="actions">
-          <button data-copy="text-01">Скопировать текст</button>
-          <button data-more="post-01">Читать текст</button>
-          <a class="link" href="posts/01-smartphone/post.md">Открыть .md</a>
+Nova X5 — 29 990 ₽, в наличии. Доставка по городу за день.</div>
+        <div class="work-actions">
+          <button type="button" data-copy="text-01">скопировать текст</button>
+          <button type="button" data-expand="work-01" aria-expanded="false" aria-controls="text-01">читать текст</button>
+          <a href="posts/01-smartphone/post.md">открыть .md</a>
         </div>
       </div>
     </article>
 
-    <article class="post" id="post-02">
-      <a class="cover" href="posts/02-headphones/cover.png">
-        <img src="posts/02-headphones/cover.png" alt="Инфографика: ANC: за что вы платите и когда можно не платить" loading="lazy">
+    <article class="work" id="work-02">
+      <a class="work-cover" href="posts/02-headphones/cover.png">
+        <img src="posts/02-headphones/cover.png" alt="Инфографика: ANC: за что вы платите и когда можно не платить" loading="lazy" width="1080" height="1350">
       </a>
-      <div class="post-body">
-        <span class="mono post-num">02 · наушники</span>
+      <div class="work-body">
+        <p class="work-tag">наушники</p>
         <h3>ANC: за что вы платите и когда можно не платить</h3>
-        <pre class="tg" id="text-02">Шумоподавление — не «функция для галочки». Вот три цифры, которые его описывают.
+        <dl class="work-cells">
+          <div><dt>формат</dt><dd>1080×1350</dd></div>
+          <div><dt>в комплекте</dt><dd>png + текст</dd></div>
+          <div><dt>тип</dt><dd>инфографика</dd></div>
+        </dl>
+        <div class="work-text" id="text-02">Шумоподавление — не «функция для галочки». Вот три цифры, которые его описывают.
 
 <b>−35 дБ</b>
 Столько шума гасит ANC в этой модели. На практике: гул метро и вентиляция уходят на
@@ -375,23 +328,28 @@ Bluetooth 5.3 держит сигнал через две стены.
 Когда ANC не нужен: если наушники живут только дома в тишине, разница с обычной
 моделью почти нулевая. Лучше вложить эти деньги в звук.
 
-AirBeat Pro — 7 990 ₽. Есть в шоуруме, можно послушать.</pre>
-        <div class="actions">
-          <button data-copy="text-02">Скопировать текст</button>
-          <button data-more="post-02">Читать текст</button>
-          <a class="link" href="posts/02-headphones/post.md">Открыть .md</a>
+AirBeat Pro — 7 990 ₽. Есть в шоуруме, можно послушать.</div>
+        <div class="work-actions">
+          <button type="button" data-copy="text-02">скопировать текст</button>
+          <button type="button" data-expand="work-02" aria-expanded="false" aria-controls="text-02">читать текст</button>
+          <a href="posts/02-headphones/post.md">открыть .md</a>
         </div>
       </div>
     </article>
 
-    <article class="post" id="post-03">
-      <a class="cover" href="posts/03-robot-vacuum/cover.png">
-        <img src="posts/03-robot-vacuum/cover.png" alt="Инфографика: Робот-пылесос: три цифры вместо тридцати характеристик" loading="lazy">
+    <article class="work" id="work-03">
+      <a class="work-cover" href="posts/03-robot-vacuum/cover.png">
+        <img src="posts/03-robot-vacuum/cover.png" alt="Инфографика: Робот-пылесос: три цифры вместо тридцати характеристик" loading="lazy" width="1080" height="1350">
       </a>
-      <div class="post-body">
-        <span class="mono post-num">03 · робот-пылесос</span>
+      <div class="work-body">
+        <p class="work-tag">робот-пылесос</p>
         <h3>Робот-пылесос: три цифры вместо тридцати характеристик</h3>
-        <pre class="tg" id="text-03">Выбирая робота, легко утонуть в таблице. Решают три вещи.
+        <dl class="work-cells">
+          <div><dt>формат</dt><dd>1080×1350</dd></div>
+          <div><dt>в комплекте</dt><dd>png + текст</dd></div>
+          <div><dt>тип</dt><dd>инфографика</dd></div>
+        </dl>
+        <div class="work-text" id="text-03">Выбирая робота, легко утонуть в таблице. Решают три вещи.
 
 <b>5000 Па</b>
 Сила всасывания. 5000 Па поднимает песок и шерсть с ковра, а не размазывает их по
@@ -407,23 +365,28 @@ AirBeat Pro — 7 990 ₽. Есть в шоуруме, можно послуша
 Чего в цифрах нет: нормальной навигации. Если робот ездит по квартире наугад,
 остальные характеристики его не спасут.
 
-CleanBot S3 — 24 990 ₽. Работает в шоуруме, можно посмотреть.</pre>
-        <div class="actions">
-          <button data-copy="text-03">Скопировать текст</button>
-          <button data-more="post-03">Читать текст</button>
-          <a class="link" href="posts/03-robot-vacuum/post.md">Открыть .md</a>
+CleanBot S3 — 24 990 ₽. Работает в шоуруме, можно посмотреть.</div>
+        <div class="work-actions">
+          <button type="button" data-copy="text-03">скопировать текст</button>
+          <button type="button" data-expand="work-03" aria-expanded="false" aria-controls="text-03">читать текст</button>
+          <a href="posts/03-robot-vacuum/post.md">открыть .md</a>
         </div>
       </div>
     </article>
 
-    <article class="post" id="post-04">
-      <a class="cover" href="posts/04-smartwatch/cover.png">
-        <img src="posts/04-smartwatch/cover.png" alt="Инфографика: Смарт-часы: четыре цифры и один ящик" loading="lazy">
+    <article class="work" id="work-04">
+      <a class="work-cover" href="posts/04-smartwatch/cover.png">
+        <img src="posts/04-smartwatch/cover.png" alt="Инфографика: Смарт-часы: четыре цифры и один ящик" loading="lazy" width="1080" height="1350">
       </a>
-      <div class="post-body">
-        <span class="mono post-num">04 · смарт-часы</span>
+      <div class="work-body">
+        <p class="work-tag">смарт-часы</p>
         <h3>Смарт-часы: четыре цифры и один ящик</h3>
-        <pre class="tg" id="text-04">Часы покупают за функции, а перестают носить из-за мелочей. Вот что реально решает.
+        <dl class="work-cells">
+          <div><dt>формат</dt><dd>1080×1350</dd></div>
+          <div><dt>в комплекте</dt><dd>png + текст</dd></div>
+          <div><dt>тип</dt><dd>инфографика</dd></div>
+        </dl>
+        <div class="work-text" id="text-04">Часы покупают за функции, а перестают носить из-за мелочей. Вот что реально решает.
 
 <b>14 дней автономности</b>
 Без вечерней зарядки. Если часы нужно ставить на зарядку каждый день, через месяц они
@@ -443,23 +406,28 @@ CleanBot S3 — 24 990 ₽. Работает в шоуруме, можно по�
 Что не покажут цифры: точность пульсометра и качество приложения. Это проверяется
 только на руке и только в вашем сценарии — бег, сон, уведомления.
 
-Pulse S4 — 12 990 ₽. Есть в шоуруме, можно примерить.</pre>
-        <div class="actions">
-          <button data-copy="text-04">Скопировать текст</button>
-          <button data-more="post-04">Читать текст</button>
-          <a class="link" href="posts/04-smartwatch/post.md">Открыть .md</a>
+Pulse S4 — 12 990 ₽. Есть в шоуруме, можно примерить.</div>
+        <div class="work-actions">
+          <button type="button" data-copy="text-04">скопировать текст</button>
+          <button type="button" data-expand="work-04" aria-expanded="false" aria-controls="text-04">читать текст</button>
+          <a href="posts/04-smartwatch/post.md">открыть .md</a>
         </div>
       </div>
     </article>
 
-    <article class="post" id="post-05">
-      <a class="cover" href="posts/05-tv/cover.png">
-        <img src="posts/05-tv/cover.png" alt="Инфографика: Телевизор: сначала диван, потом дюймы" loading="lazy">
+    <article class="work" id="work-05">
+      <a class="work-cover" href="posts/05-tv/cover.png">
+        <img src="posts/05-tv/cover.png" alt="Инфографика: Телевизор: сначала диван, потом дюймы" loading="lazy" width="1080" height="1350">
       </a>
-      <div class="post-body">
-        <span class="mono post-num">05 · телевизор</span>
+      <div class="work-body">
+        <p class="work-tag">телевизор</p>
         <h3>Телевизор: сначала диван, потом дюймы</h3>
-        <pre class="tg" id="text-05">Половина разочарований в телевизоре — не про матрицу и не про бренд, а про размер.
+        <dl class="work-cells">
+          <div><dt>формат</dt><dd>1080×1350</dd></div>
+          <div><dt>в комплекте</dt><dd>png + текст</dd></div>
+          <div><dt>тип</dt><dd>инфографика</dd></div>
+        </dl>
+        <div class="work-text" id="text-05">Половина разочарований в телевизоре — не про матрицу и не про бренд, а про размер.
 Считается за минуту, пока продавец не начал рассказывать про процессор.
 
 <b>2 метра до дивана — 43–50″</b>
@@ -478,23 +446,28 @@ Pulse S4 — 12 990 ₽. Есть в шоуруме, можно примерит
 
 Формула: дюймы ≈ метры × 20. Для 4K берите верхнюю границу, для эфирного ТВ — нижнюю.
 
-Zeta 55 — 44 990 ₽, есть на складе.</pre>
-        <div class="actions">
-          <button data-copy="text-05">Скопировать текст</button>
-          <button data-more="post-05">Читать текст</button>
-          <a class="link" href="posts/05-tv/post.md">Открыть .md</a>
+Zeta 55 — 44 990 ₽, есть на складе.</div>
+        <div class="work-actions">
+          <button type="button" data-copy="text-05">скопировать текст</button>
+          <button type="button" data-expand="work-05" aria-expanded="false" aria-controls="text-05">читать текст</button>
+          <a href="posts/05-tv/post.md">открыть .md</a>
         </div>
       </div>
     </article>
 
-    <article class="post" id="post-06">
-      <a class="cover" href="posts/06-speaker/cover.png">
-        <img src="posts/06-speaker/cover.png" alt="Инфографика: Портативная колонка: три цифры для улицы" loading="lazy">
+    <article class="work" id="work-06">
+      <a class="work-cover" href="posts/06-speaker/cover.png">
+        <img src="posts/06-speaker/cover.png" alt="Инфографика: Портативная колонка: три цифры для улицы" loading="lazy" width="1080" height="1350">
       </a>
-      <div class="post-body">
-        <span class="mono post-num">06 · колонка</span>
+      <div class="work-body">
+        <p class="work-tag">колонка</p>
         <h3>Портативная колонка: три цифры для улицы</h3>
-        <pre class="tg" id="text-06">Остальные характеристики не спасут, если эти три не подходят под ваш сценарий.
+        <dl class="work-cells">
+          <div><dt>формат</dt><dd>1080×1350</dd></div>
+          <div><dt>в комплекте</dt><dd>png + текст</dd></div>
+          <div><dt>тип</dt><dd>инфографика</dd></div>
+        </dl>
+        <div class="work-text" id="text-06">Остальные характеристики не спасут, если эти три не подходят под ваш сценарий.
 
 <b>20 Вт</b>
 Слышно на компании во дворе или на пляже. 5 Вт — это колонка для кухни: на улице
@@ -514,152 +487,108 @@ Zeta 55 — 44 990 ₽, есть на складе.</pre>
 Что в цифрах не видно: бас. 20 Вт с пассивным радиатором и 20 Вт в пластиковом
 стакане звучат по-разному — слушайте перед покупкой.
 
-Boom Mini — 5 490 ₽. Стоит в шоуруме, можно включить.</pre>
-        <div class="actions">
-          <button data-copy="text-06">Скопировать текст</button>
-          <button data-more="post-06">Читать текст</button>
-          <a class="link" href="posts/06-speaker/post.md">Открыть .md</a>
+Boom Mini — 5 490 ₽. Стоит в шоуруме, можно включить.</div>
+        <div class="work-actions">
+          <button type="button" data-copy="text-06">скопировать текст</button>
+          <button type="button" data-expand="work-06" aria-expanded="false" aria-controls="text-06">читать текст</button>
+          <a href="posts/06-speaker/post.md">открыть .md</a>
         </div>
       </div>
     </article>
-    </div>
-  </section>
-
-  <section>
-    <div class="section-head">
-      <h2>Как устроен пост</h2>
-      <span class="mono">одна логика на каждый</span>
-    </div>
-    <div class="how">
-      <div>
-        <h4>Обещание в заголовке</h4>
-        <p>Читатель за 15 секунд понимает, что получит: какую цифру проверить и почему.</p>
-      </div>
-      <div>
-        <h4>Цифра → бытовой перевод</h4>
-        <p>Каждая характеристика объясняется через опыт: «полтора дня», «полчаса до 50%», «заедет под диван».</p>
-      </div>
-      <div>
-        <h4>Один совет перед покупкой</h4>
-        <p>Строка, ради которой пост сохраняют: что замерить, что сравнить, на что не смотреть.</p>
-      </div>
-      <div>
-        <h4>Инфографика в 4:5</h4>
-        <p>1080×1350, крупные цифры, максимум четыре карточки — читается в превью на телефоне.</p>
-      </div>
-    </div>
-  </section>
-
-
-  <section>
-    <div class="section-head">
-      <h2>Что можно заказать</h2>
-      <span class="mono">кроме постов</span>
-    </div>
-    <div class="how">
-      <div>
-        <h4>Пост для Telegram</h4>
-        <p>Текст плюс инфографика 1080×1350: разбор товара, подборка, сравнение моделей.</p>
-      </div>
-      <div>
-        <h4>Карточка товара</h4>
-        <p>Заголовок, буллиты и характеристики для маркетплейса — без воды и дублей ключей.</p>
-      </div>
-      <div>
-        <h4>Текст для сайта</h4>
-        <p>Категория, страница услуги, блок вопросов-ответов. Пишу так, чтобы читали до конца.</p>
-      </div>
-      <div>
-        <h4>Только инфографика</h4>
-        <p>Обложки 4:5 и 16:9 по вашему брифу: цифры, сравнения, схемы. Текст ваш или мой.</p>
-      </div>
-    </div>
-  </section>
-
+    </section>
   </div>
 
-  <div class="paper" id="process">
-    <div class="wrap-inner">
-    <div class="section-head">
-      <h2>Как проходит работа</h2>
-      <span class="mono">четыре шага</span>
+  <section class="paper" id="process">
+    <div class="wrap">
+      <div class="band-head">
+        <h2>Порядок работы</h2>
+        <p>четыре шага</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <span class="step-num">шаг 1</span>
+          <b>Бриф</b>
+          <p>Товар, канал, образец подачи и то, что писать нельзя. Остальное нахожу сам.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">шаг 2</span>
+          <b>Черновик</b>
+          <p>Текст и картинка до публикации. ИИ помогает с черновиком, цифры и формулировки проверяю сам.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">шаг 3</span>
+          <b>Правки</b>
+          <p>Меняю акценты, цену, формулировки — пока не станет «да, это можно ставить».</p>
+        </div>
+        <div class="step">
+          <span class="step-num">шаг 4</span>
+          <b>Файлы</b>
+          <p>PNG, текст и макет отдаю с правами: цену можно поменять без меня.</p>
+        </div>
+      </div>
+      <p class="paper-note">Первый пост для нового канала делаю бесплатно. Дешевле показать
+      результат, чем спорить о качестве.</p>
     </div>
-    <div class="how">
-      <div>
-        <h4>1. Бриф на пять минут</h4>
-        <p>Товар, канал, ссылка на образец и что нельзя писать. Остальное нахожу сам.</p>
-      </div>
-      <div>
-        <h4>2. Черновик</h4>
-        <p>Присылаю текст и картинку до публикации. ИИ помогает с черновиком, цифры
-        и формулировки проверяю и правлю сам.</p>
-      </div>
-      <div>
-        <h4>3. Правки</h4>
-        <p>Меняю формулировки, цену, акценты. Пока не станет «да, это можно ставить».</p>
-      </div>
-      <div>
-        <h4>4. Файлы</h4>
-        <p>Готовый PNG, текст и исходник макета — чтобы цену можно было поменять без меня.</p>
-      </div>
-    </div>
-    <p class="note">Первый пост для нового канала делаю бесплатно: дешевле показать, чем спорить о качестве.</p>
-    </div>
-  </div>
+  </section>
 
   <div class="wrap">
+    <section class="order anchor" id="contact">
+      <div>
+        <h2>Нужны посты, которые дочитывают</h2>
+        <p>Расскажите про товар и канал. Соберу пробный пост целиком: текст и картинку.
+        Дальше обсудим формат, график и цену за пост.</p>
+      </div>
+      <div class="order-actions">
+        <a class="btn btn-solid" href="https://t.me/Helping19_bot">Написать в Telegram</a>
+        <a class="btn" href="mailto:vsend15@mail.ru?subject=Посты%20о%20технике">Почта для брифов</a>
+      </div>
+    </section>
 
-  <div class="cta" id="contact">
-    <div>
-      <h2>Нужны посты, которые дочитывают</h2>
-      <p>Расскажите про товар и канал — соберу пробный пост: текст и картинку.
-      Первый пост бесплатно, чтобы вы посмотрели подачу. Дальше формат и график обсудим под задачу.</p>
-    </div>
-    <div style="display:flex;gap:12px;flex-wrap:wrap">
-      <a class="link" href="https://t.me/Helping19_bot" style="background:var(--orange);border-color:var(--orange);color:#150a05">Написать в Telegram</a>
-      <a class="link" href="mailto:vsend15@mail.ru?subject=Посты%20о%20технике">Почта</a>
-    </div>
+    <footer>
+      <span>Владимир Анисимов · Красноярск · работаю по РФ</span>
+      <span><a href="https://github.com/r1aven15">github.com/r1aven15</a></span>
+    </footer>
   </div>
+</main>
 
-  <footer>
-    <span>Владимир Анисимов · Красноярск · работаю по РФ</span>
-    <span><a href="https://github.com/r1aven15">github.com/r1aven15</a></span>
-  </footer>
-</div>
+<div class="visually-hidden" role="status" aria-live="polite" id="live"></div>
 
 <script>
+  var live = document.getElementById('live');
+
   document.querySelectorAll('button[data-copy]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var source = document.getElementById(btn.dataset.copy);
-      var text = source.innerText;
-      navigator.clipboard.writeText(text).then(function () {
+      navigator.clipboard.writeText(source.innerText).then(function () {
         var old = btn.textContent;
-        btn.textContent = 'Скопировано';
-        btn.classList.add('done');
-        setTimeout(function () {
-          btn.textContent = old;
-          btn.classList.remove('done');
-        }, 1600);
+        btn.textContent = 'скопировано';
+        live.textContent = 'Текст поста скопирован';
+        setTimeout(function () { btn.textContent = old; }, 1800);
       });
     });
   });
-  document.querySelectorAll('button[data-more]').forEach(function (btn) {
+
+  document.querySelectorAll('button[data-expand]').forEach(function (btn) {
     btn.addEventListener('click', function () {
-      var card = document.getElementById(btn.dataset.more);
-      card.classList.toggle('open');
-      btn.textContent = card.classList.contains('open') ? 'Свернуть' : 'Читать текст';
+      var card = document.getElementById(btn.dataset.expand);
+      var open = card.classList.toggle('expanded');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.textContent = open ? 'свернуть текст' : 'читать текст';
     });
   });
 
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    var observer = new IntersectionObserver(function (entries) {
+    var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
-        if (entry.isIntersecting) { entry.target.classList.add('in'); observer.unobserve(entry.target); }
+        if (entry.isIntersecting) {
+          entry.target.classList.add('shown');
+          io.unobserve(entry.target);
+        }
       });
     }, { threshold: 0.1 });
-    document.querySelectorAll('.works .post, .how div, .honest-wrap, .cta').forEach(function (el) {
+    document.querySelectorAll('.work, .step, .plate, .order').forEach(function (el) {
       el.classList.add('reveal');
-      observer.observe(el);
+      io.observe(el);
     });
   }
 </script>
