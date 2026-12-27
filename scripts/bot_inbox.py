@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import json
 import os
+import subprocess
 import sys
 import time
 import urllib.request
@@ -20,6 +21,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from new_order import TEMPLATE, slugify
+from reply import build_reply, first_line
 
 ROOT = Path(__file__).resolve().parent.parent
 ORDERS = ROOT / "orders"
@@ -35,6 +37,7 @@ HELP = """Я сохраняю заказы и подсказываю ответ�
 /brief — вопросы клиенту
 /done — сдача работы
 /refuse — вежливый отказ
+/day — найти 3 вакансии и прислать с готовыми откликами
 /orders — сколько заказов в работе
 
 Портфолио: {portfolio}"""
@@ -101,6 +104,26 @@ def make_order(text: str, sender: str = "клиент") -> Path:
 
 
 SESSION_ORDERS = {"count": 0}
+CHAT_FILE = ROOT / "radar" / "chat_id.txt"
+
+
+def remember_chat(chat_id: int) -> None:
+    """Сохраняет chat_id в репозиторий, чтобы рассылка знала, кому писать."""
+    try:
+        CHAT_FILE.parent.mkdir(parents=True, exist_ok=True)
+        if CHAT_FILE.exists() and CHAT_FILE.read_text(encoding="utf-8").strip() == str(chat_id):
+            return
+        CHAT_FILE.write_text(f"{chat_id}\n", encoding="utf-8")
+        if os.environ.get("GITHUB_ACTIONS"):
+            for cmd in (
+                ["git", "add", "radar/chat_id.txt"],
+                ["git", "-c", "user.name=bot", "-c", "user.email=bot@local",
+                 "commit", "-m", "бот: запомнил chat_id"],
+                ["git", "push"],
+            ):
+                subprocess.run(cmd, cwd=ROOT, check=False, stdout=subprocess.DEVNULL)
+    except OSError:
+        pass
 
 
 def count_orders() -> int:
@@ -110,11 +133,35 @@ def count_orders() -> int:
 STATELESS = os.environ.get("BOT_STATELESS") == "1"
 
 
-def answer(text: str, sender: str = "клиент") -> str:
+def digest(limit: int = 3) -> list[str]:
+    """Ищет вакансии и собирает карточки с готовыми откликами."""
+    subprocess.run(
+        [sys.executable, str(ROOT / "scripts" / "radar.py"), "--days", "14"],
+        cwd=ROOT,
+        stdout=subprocess.DEVNULL,
+        check=True,
+    )
+    items = json.loads((ROOT / "radar" / "latest.json").read_text(encoding="utf-8"))
+    cards = []
+    for index, item in enumerate(items[:limit], start=1):
+        date = item["date"][:10] if item.get("date") else ""
+        cards.append(
+            f"🎯 {index}. @{item['channel']} · {date}\n"
+            f"{first_line(item['text'], 220)}\n\n"
+            f"Вакансия: {item['url']}\n\n"
+            f"Готовый отклик, копируй целиком:\n"
+            f"————————\n{build_reply(item['text'])}"
+        )
+    return cards or ["Свежих вакансий не нашлось. Попробуй позже."]
+
+
+def answer(text: str, sender: str = "клиент") -> str | list[str]:
     """Что ответить на входящее сообщение."""
     command = text.strip().split()[0].lower().split("@")[0] if text.strip() else ""
     if command in ("/start", "/help"):
         return HELP.format(portfolio=PORTFOLIO)
+    if command == "/day":
+        return digest()
     if command == "/price":
         return PRICE
     if command == "/brief":
@@ -142,7 +189,7 @@ def api(token: str, method: str, payload: dict | None = None) -> dict:
         return json.load(response)
 
 
-def handle(update: dict) -> tuple[int | None, str | None]:
+def handle(update: dict) -> tuple[int | None, str | list[str] | None]:
     message = update.get("message") or update.get("edited_message") or {}
     text = message.get("text", "")
     if not text:
@@ -150,7 +197,10 @@ def handle(update: dict) -> tuple[int | None, str | None]:
     sender = (message.get("from") or {}).get("username") or str(
         (message.get("from") or {}).get("id", "клиент")
     )
-    return (message.get("chat") or {}).get("id"), answer(text, sender)
+    chat_id = (message.get("chat") or {}).get("id")
+    if chat_id:
+        remember_chat(chat_id)
+    return chat_id, answer(text, sender)
 
 
 def main() -> None:
@@ -179,9 +229,12 @@ def main() -> None:
         for update in updates.get("result", []):
             offset = update["update_id"] + 1
             chat_id, reply = handle(update)
-            if chat_id and reply:
-                api(token, "sendMessage", {"chat_id": chat_id, "text": reply})
-                print("ответ отправлен:", reply.splitlines()[0][:60], flush=True)
+            if not chat_id or not reply:
+                continue
+            for part in reply if isinstance(reply, list) else [reply]:
+                api(token, "sendMessage", {"chat_id": chat_id, "text": part, "disable_web_page_preview": True})
+            first = reply[0] if isinstance(reply, list) else reply
+            print("ответ отправлен:", first.splitlines()[0][:60], flush=True)
 
 
 if __name__ == "__main__":

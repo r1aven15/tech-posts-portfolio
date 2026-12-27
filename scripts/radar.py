@@ -191,7 +191,12 @@ def write_panel(found: list[dict]) -> None:
 
 
 def main() -> None:
-    min_score = int(sys.argv[1]) if len(sys.argv) > 1 else 2
+    args = sys.argv[1:]
+    min_score = int(args[0]) if args and not args[0].startswith("--") else 2
+    max_age = 14
+    for index, arg in enumerate(args):
+        if arg == "--days":
+            max_age = int(args[index + 1])
     channels = read_list(CHANNELS)
     weights = load_keywords()
 
@@ -206,6 +211,9 @@ def main() -> None:
             print("  нет публичных сообщений (канал закрыт или без превью)")
             continue
         for message in messages:
+            age = age_days(message["date"])
+            if max_age and age is not None and age > max_age:
+                continue
             value = score(message["text"], weights)
             if value >= min_score:
                 message["score"] = value

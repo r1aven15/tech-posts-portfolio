@@ -1,0 +1,39 @@
+name: radar
+
+on:
+  workflow_dispatch:
+  schedule:
+    # 08:00, 14:00, 20:00 по Красноярску
+    - cron: "0 1,7,13 * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Найти вакансии и прислать
+        env:
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+        run: |
+          CHAT="${TG_CHAT_ID}"
+          if [ -z "$CHAT" ] && [ -f radar/chat_id.txt ]; then CHAT="$(cat radar/chat_id.txt)"; fi
+          if [ -z "$CHAT" ]; then
+            echo "нет chat_id — напиши боту /start, он запомнит"
+            exit 0
+          fi
+          TG_CHAT_ID="$CHAT" python3 scripts/push_digest.py
+      - name: Запомнить отправленные
+        run: |
+          git config user.name bot
+          git config user.email bot@local
+          git add radar/sent.json || true
+          git commit -m "радар: отметка отправленных вакансий" || true
+          git push || true
