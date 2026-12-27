@@ -37,8 +37,8 @@ HELP = """Я сохраняю заказы и подсказываю ответ�
 /brief — вопросы клиенту
 /done — сдача работы
 /refuse — вежливый отказ
-/day — найти 3 вакансии и прислать с готовыми откликами
-/orders — сколько заказов в работе
+/day — прислать 3 новых заказа с готовыми откликами
+/orders — сколько заказов в сессии
 
 Портфолио: {portfolio}"""
 
@@ -133,13 +133,33 @@ def count_orders() -> int:
 STATELESS = os.environ.get("BOT_STATELESS") == "1"
 
 
-def digest(limit: int = 3) -> list[str]:
-    """Ищет заказы на площадках и в каналах, собирает карточки с откликами."""
-    from push_digest import card, run_radar
+MORE = {"inline_keyboard": [[{"text": "Ещё 3 заказа", "callback_data": "more"}]]}
 
-    items = run_radar()
-    cards = [card(item, index) for index, item in enumerate(items[:limit], start=1)]
-    return cards or ["Свежих заказов не нашлось. Попробуй позже."]
+
+def commit_sent() -> None:
+    if not os.environ.get("GITHUB_ACTIONS"):
+        return
+    for cmd in (
+        ["git", "pull", "--rebase", "--quiet"],
+        ["git", "add", "radar/sent.json"],
+        ["git", "-c", "user.name=bot", "-c", "user.email=bot@local",
+         "commit", "-m", "бот: отметил отправленные заказы"],
+        ["git", "push", "--quiet"],
+    ):
+        subprocess.run(cmd, cwd=ROOT, check=False, stdout=subprocess.DEVNULL,
+                       stderr=subprocess.DEVNULL)
+
+
+def digest(limit: int = 3) -> list[str]:
+    """Следующая порция заказов: те, что ещё не присылали."""
+    from push_digest import card, next_batch, remember_sent
+
+    items = next_batch(limit)
+    if not items:
+        return ["Новых заказов нет. Пришлю, когда появятся — или нажми «Ещё 3» позже."]
+    remember_sent([item["url"] for item in items])
+    commit_sent()
+    return [card(item, index) for index, item in enumerate(items, start=1)]
 
 
 def answer(text: str, sender: str = "клиент") -> str | list[str]:
@@ -184,6 +204,13 @@ def owner_id() -> str | None:
 
 
 def handle(update: dict) -> tuple[int | None, str | list[str] | None]:
+    callback = update.get("callback_query")
+    if callback:
+        chat_id = ((callback.get("message") or {}).get("chat") or {}).get("id")
+        if chat_id:
+            remember_chat(chat_id)
+        return chat_id, digest()
+
     message = update.get("message") or update.get("edited_message") or {}
     text = message.get("text", "")
     if not text:
@@ -225,8 +252,15 @@ def main() -> None:
             chat_id, reply = handle(update)
             if not chat_id or not reply:
                 continue
-            for part in reply if isinstance(reply, list) else [reply]:
-                api(token, "sendMessage", {"chat_id": chat_id, "text": part, "disable_web_page_preview": True})
+            callback = update.get("callback_query")
+            if callback:
+                api(token, "answerCallbackQuery", {"callback_query_id": callback["id"]})
+            parts = reply if isinstance(reply, list) else [reply]
+            for number, part in enumerate(parts):
+                payload = {"chat_id": chat_id, "text": part, "disable_web_page_preview": True}
+                if number == len(parts) - 1 and "🎯" in part:
+                    payload["reply_markup"] = MORE
+                api(token, "sendMessage", payload)
             owner = owner_id()
             if owner and str(chat_id) != owner:
                 text = (update.get("message") or {}).get("text", "")

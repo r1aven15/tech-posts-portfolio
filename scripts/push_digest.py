@@ -80,29 +80,42 @@ def send(token: str, chat_id: str, text: str) -> None:
         json.load(response)
 
 
+def next_batch(limit: int = LIMIT) -> list[dict]:
+    """Следующая порция заказов, которые ещё не отправляли."""
+    items = run_radar()
+    sent = set(load_sent())
+    return [item for item in items if item["url"] and item["url"] not in sent][:limit]
+
+
+def remember_sent(urls: list[str]) -> None:
+    if not urls:
+        return
+    sent = load_sent()
+    SENT.parent.mkdir(parents=True, exist_ok=True)
+    SENT.write_text(json.dumps(sent + urls, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
 def main() -> None:
     dry = "--dry" in sys.argv
-    items = run_radar()
-    sent = load_sent()
-    fresh = [item for item in items if item["url"] and item["url"] not in sent][:LIMIT]
-
+    fresh = next_batch()
     if not fresh:
         print("новых вакансий нет")
         return
 
     token = os.environ.get("TG_BOT_TOKEN", "").strip()
     chat_id = os.environ.get("TG_CHAT_ID", "").strip()
+    urls: list[str] = []
     for index, item in enumerate(fresh, start=1):
         text = card(item, index)
         if dry or not (token and chat_id):
             print(text[:400], "\n…\n")
             continue
         send(token, chat_id, text)
-        sent.append(item["url"])
+        urls.append(item["url"])
         print("отправлено:", item["url"])
 
     if not dry and token and chat_id:
-        SENT.write_text(json.dumps(sent, ensure_ascii=False, indent=2), encoding="utf-8")
+        remember_sent(urls)
 
 
 if __name__ == "__main__":

@@ -3,11 +3,12 @@
 
 # --- текст, копирайтинг, SMM ---
 copywriter_vacancies   # 6
-textodrom              # 9
+# textodrom — пакеты вакансий по подписке, откликнуться нельзя: не берём
+
 normremote             # 8
 normfreelance          # 2
 FreelanceSferus        # вакансии для дизайнеров и копирайтеров
-textodromo             # сеть Текстодром, часть постов по подписке
+# textodromo — та же сеть, часть постов по подписке
 rabotodrom
 
 # --- удалёнка общего профиля ---
