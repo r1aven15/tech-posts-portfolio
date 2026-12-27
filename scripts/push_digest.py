@@ -111,8 +111,15 @@ def card(item: dict, index: int) -> str:
     )
 
 
-def send(token: str, chat_id: str, text: str) -> None:
-    payload = json.dumps({"chat_id": chat_id, "text": text, "disable_web_page_preview": True}).encode()
+def keyboard(url: str) -> dict:
+    return {"inline_keyboard": [[{"text": "✅ Откликнулся", "callback_data": f"sent:{url}"}]]}
+
+
+def send(token: str, chat_id: str, text: str, markup: dict | None = None) -> None:
+    body: dict = {"chat_id": chat_id, "text": text, "disable_web_page_preview": True}
+    if markup:
+        body["reply_markup"] = markup
+    payload = json.dumps(body).encode()
     request = urllib.request.Request(
         f"https://api.telegram.org/bot{token}/sendMessage",
         data=payload,
@@ -184,7 +191,7 @@ def main() -> None:
         if dry or not (token and chat_id):
             print(text[:400], "\n…\n")
             continue
-        send(token, chat_id, text)
+        send(token, chat_id, text, keyboard(item["url"]))
         urls.append(item["url"])
         print("отправлено:", item["url"])
 

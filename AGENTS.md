@@ -94,10 +94,13 @@ python3 scripts/make_reply.py 3   # готовый отклик в outbox/
 python3 scripts/report.py         # откуда лиды, что с откликами
 python3 scripts/report.py --sent <url>
 python3 scripts/report.py --status <url> won
+python3 scripts/check_channels.py  # какие каналы живые и сколько дают заказов
 python3 scripts/push_digest.py --dry   # сводка + 3 отклика, без отправки
 python3 scripts/push_digest.py         # отправить в Telegram (TG_BOT_TOKEN, TG_CHAT_ID)
 ```
 
+Под каждым заказом в боте кнопка «Откликнулся»: пишет url в `radar/applied.json`,
+в облаке дублирует через `gh_save`, и заказ больше не приходит.
 Дайджест сам прикидывает месячный доход, если в тексте есть цена за пост и объём.
 
 Проверено 27.12.2026: Habr Freelance закрылся, Weblancer отдаёт 404.

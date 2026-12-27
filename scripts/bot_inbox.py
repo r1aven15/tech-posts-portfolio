@@ -199,6 +199,7 @@ def count_orders() -> int:
 
 
 STATELESS = os.environ.get("BOT_STATELESS") == "1"
+APPLIED = ROOT / "radar" / "applied.json"
 
 
 MORE = {"inline_keyboard": [[{"text": "Ещё 3 заказа", "callback_data": "more"}]]}
@@ -270,12 +271,26 @@ def owner_id() -> str | None:
         return None
 
 
+def mark_sent(url: str) -> str:
+    from report import mark
+
+    if not url:
+        return "Не понял, какой заказ отметить."
+    mark(url, "sent")
+    if APPLIED.exists():
+        gh_save("radar/applied.json", APPLIED.read_text(encoding="utf-8"))
+    return f"Записал: откликнулся на {url}\nБольше в дайджест не попадёт."
+
+
 def handle(update: dict) -> tuple[int | None, str | list[str] | None]:
     callback = update.get("callback_query")
     if callback:
         chat_id = ((callback.get("message") or {}).get("chat") or {}).get("id")
         if chat_id:
             remember_chat(chat_id)
+        data = callback.get("data") or ""
+        if data.startswith("sent:"):
+            return chat_id, mark_sent(data[len("sent:"):])
         return chat_id, digest()
 
     message = update.get("message") or update.get("edited_message") or {}
