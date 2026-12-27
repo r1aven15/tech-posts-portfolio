@@ -2,13 +2,16 @@ name: telegram-bot
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["scripts/**", "radar/**", ".github/workflows/bot.yml"]
   schedule:
     # перезапуск каждые 6 часов: GitHub держит job максимум 6 часов
     - cron: "0 */6 * * *"
 
 concurrency:
   group: telegram-bot
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 permissions:
   contents: write

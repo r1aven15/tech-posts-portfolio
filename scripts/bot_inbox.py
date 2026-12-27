@@ -9,6 +9,7 @@
 """
 from __future__ import annotations
 
+import base64
 import json
 import os
 import subprocess
@@ -107,6 +108,50 @@ SESSION_ORDERS = {"count": 0}
 CHAT_FILE = ROOT / "radar" / "chat_id.txt"
 
 
+def gh_save(path: str, content: str) -> bool:
+    """Кладёт файл в репозиторий через API: переживает перезапуск раннера."""
+    token = os.environ.get("GITHUB_TOKEN", "").strip()
+    repo = os.environ.get("GITHUB_REPOSITORY", "").strip()
+    if not token or not repo:
+        return False
+    url = f"https://api.github.com/repos/{repo}/contents/{path}"
+    headers = {
+        "Authorization": f"Bearer {token}",
+        "Accept": "application/vnd.github+json",
+        "Content-Type": "application/json",
+    }
+
+    def call(method: str, payload: dict | None = None) -> dict:
+        data = json.dumps(payload).encode() if payload else None
+        request = urllib.request.Request(url, data=data, method=method, headers=headers)
+        with urllib.request.urlopen(request, timeout=20) as response:
+            return json.load(response)
+
+    try:
+        sha = call("GET").get("sha")
+    except Exception:
+        sha = None
+    payload = {
+        "message": f"бот: обновил {path}",
+        "content": base64.b64encode(content.encode()).decode(),
+    }
+    if sha:
+        payload["sha"] = sha
+    try:
+        call("PUT", payload)
+        return True
+    except Exception:
+        return False
+
+
+def pull_latest() -> None:
+    """Подтянуть свежие каналы и скрипты в долгоживущей смене раннера."""
+    if not os.environ.get("GITHUB_ACTIONS"):
+        return
+    subprocess.run(["git", "pull", "--rebase", "--quiet"], cwd=ROOT, check=False,
+                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+
 def remember_chat(chat_id: int) -> None:
     """Сохраняет chat_id в репозиторий, чтобы рассылка знала, кому писать."""
     try:
@@ -114,14 +159,7 @@ def remember_chat(chat_id: int) -> None:
         if CHAT_FILE.exists() and CHAT_FILE.read_text(encoding="utf-8").strip() == str(chat_id):
             return
         CHAT_FILE.write_text(f"{chat_id}\n", encoding="utf-8")
-        if os.environ.get("GITHUB_ACTIONS"):
-            for cmd in (
-                ["git", "add", "radar/chat_id.txt"],
-                ["git", "-c", "user.name=bot", "-c", "user.email=bot@local",
-                 "commit", "-m", "бот: запомнил chat_id"],
-                ["git", "push"],
-            ):
-                subprocess.run(cmd, cwd=ROOT, check=False, stdout=subprocess.DEVNULL)
+        gh_save("radar/chat_id.txt", f"{chat_id}\n")
     except OSError:
         pass
 
@@ -137,23 +175,17 @@ MORE = {"inline_keyboard": [[{"text": "Ещё 3 заказа", "callback_data": 
 
 
 def commit_sent() -> None:
-    if not os.environ.get("GITHUB_ACTIONS"):
-        return
-    for cmd in (
-        ["git", "pull", "--rebase", "--quiet"],
-        ["git", "add", "radar/sent.json"],
-        ["git", "-c", "user.name=bot", "-c", "user.email=bot@local",
-         "commit", "-m", "бот: отметил отправленные заказы"],
-        ["git", "push", "--quiet"],
-    ):
-        subprocess.run(cmd, cwd=ROOT, check=False, stdout=subprocess.DEVNULL,
-                       stderr=subprocess.DEVNULL)
+    from push_digest import SENT
+
+    if SENT.exists():
+        gh_save("radar/sent.json", SENT.read_text(encoding="utf-8"))
 
 
 def digest(limit: int = 3) -> list[str]:
     """Следующая порция заказов: те, что ещё не присылали."""
     from push_digest import card, next_batch, remember_sent
 
+    pull_latest()
     items = next_batch(limit)
     if not items:
         return ["Новых заказов нет. Пришлю, когда появятся — или нажми «Ещё 3» позже."]
@@ -244,8 +276,9 @@ def main() -> None:
     while deadline is None or time.monotonic() < deadline:
         try:
             updates = api(token, "getUpdates", {"offset": offset, "timeout": 50})
-        except Exception as error:  # сеть отвалилась — ждём и пробуем снова
-            print("сеть:", error, file=sys.stderr)
+        except Exception as error:  # сеть отвалилась или второй слушатель — ждём
+            print("сеть:", error, file=sys.stderr, flush=True)
+            time.sleep(5)
             continue
         for update in updates.get("result", []):
             offset = update["update_id"] + 1
