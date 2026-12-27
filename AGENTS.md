@@ -68,6 +68,7 @@ alt у картинок, `:focus-visible`, skip-link, `aria-live` для «ск�
 - `index.html` — главная, собирается из `posts/*/post.md` скриптом `scripts/build_gallery.py`
 - `card-maker/` — генератор карточки: поля → canvas → PNG 1080×1350, без сервера
 - `demo/remont/` — демо-лендинг строительной бригады, заявка уходит в Telegram
+- `text-check/` — проверка русского текста на штампы и длинные предложения
 - `kp.pdf` — коммерческое предложение на две страницы, собирается из `assets/kp.html`
 
 Восемь работ: шесть постов 1080×1350, карточка маркетплейса 1200×1600, сравнение моделей.
@@ -93,7 +94,11 @@ python3 scripts/make_reply.py 3   # готовый отклик в outbox/
 python3 scripts/report.py         # откуда лиды, что с откликами
 python3 scripts/report.py --sent <url>
 python3 scripts/report.py --status <url> won
+python3 scripts/push_digest.py --dry   # сводка + 3 отклика, без отправки
+python3 scripts/push_digest.py         # отправить в Telegram (TG_BOT_TOKEN, TG_CHAT_ID)
 ```
+
+Дайджест сам прикидывает месячный доход, если в тексте есть цена за пост и объём.
 
 Проверено 27.12.2026: Habr Freelance закрылся, Weblancer отдаёт 404, Kwork без RSS.
 Новые источники добавлять только те, где можно откликнуться, а не только прочитать.

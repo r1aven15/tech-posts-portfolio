@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Проверка текста на машинные штампы</title>
+<meta name="description" content="Вставьте текст — подсветит канцелярит, штампы нейросетей и слишком длинные предложения. Работает в браузере, ничего не отправляет.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23e4552a'/%3E%3Crect x='9' y='14' width='14' height='3' fill='%23f2eee4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #101215; --paper: #f2eee4; --muted: #a8a49b; --dim: #8a8780;
+    --signal: #e4552a; --rule: rgba(242, 238, 228, .16);
+    --display: 'Literata', Georgia, serif; --data: 'IBM Plex Mono', monospace;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--ink); color: var(--paper); font-family: var(--display); line-height: 1.6; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
+  .wrap { width: min(1120px, 100% - 32px); margin: 0 auto; }
+  header { border-bottom: 1px solid var(--rule); }
+  .bar { display: flex; align-items: center; height: 60px; gap: 16px; }
+  .bar a { font-family: var(--data); font-size: 12px; color: var(--muted); text-decoration: none; }
+  .bar a:hover { color: var(--paper); }
+  .bar span { margin-left: auto; font-family: var(--data); font-size: 11px; color: var(--dim); }
+  .head { padding: 44px 0 26px; }
+  h1 { font-size: clamp(26px, 3.4vw, 38px); font-weight: 600; letter-spacing: -.02em; line-height: 1.12; }
+  .head p { color: var(--muted); margin-top: 12px; max-width: 52ch; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; padding-bottom: 56px; align-items: start; }
+  label { display: block; font-family: var(--data); font-size: 11px; color: var(--dim); margin-bottom: 8px; }
+  textarea {
+    width: 100%; min-height: 360px; resize: vertical; padding: 18px;
+    background: transparent; border: 1px solid var(--rule); color: var(--paper);
+    font-family: var(--display); font-size: 16px; line-height: 1.65;
+  }
+  textarea:focus { border-color: var(--signal); outline: none; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+  button {
+    font-family: var(--data); font-size: 13px; padding: 14px 22px; cursor: pointer;
+    border: 1px solid var(--rule); background: transparent; color: var(--paper);
+    transition: background .18s, color .18s, border-color .18s;
+  }
+  button:hover { border-color: var(--paper); }
+  button.primary { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+  button.primary:hover { background: var(--signal); border-color: var(--signal); color: #fff; }
+
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); margin-bottom: 18px; }
+  .stat { padding: 14px 0; }
+  .stat b { display: block; font-family: var(--data); font-size: 20px; font-weight: 500; }
+  .stat span { font-family: var(--data); font-size: 10.5px; color: var(--dim); }
+
+  .out { font-size: 16px; line-height: 1.75; color: #d7d2c7; }
+  .out mark { background: rgba(228, 85, 42, .22); color: #ffd9c8; border-bottom: 1px solid var(--signal); padding: 0 2px; }
+  .out mark.long { background: rgba(120, 140, 255, .16); color: #d6daff; border-bottom-color: #7f8cff; }
+  .list { margin-top: 18px; font-family: var(--data); font-size: 12px; color: var(--muted); }
+  .list div { padding: 6px 0; border-bottom: 1px solid var(--rule); display: flex; gap: 12px; }
+  .list b { color: var(--signal); font-weight: 500; min-width: 150px; }
+  .empty { color: var(--dim); font-size: 15px; }
+  footer { border-top: 1px solid var(--rule); padding: 22px 0 40px; display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; font-family: var(--data); font-size: 11.5px; color: var(--dim); }
+  footer a { text-decoration: none; border-bottom: 1px solid var(--rule); }
+  footer a:hover { color: var(--signal); }
+  @media (max-width: 880px) { .cols { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a href="../index.html">← портфолио</a>
+    <span>проверка текста · в браузере</span>
+  </div>
+</header>
+
+<div class="wrap head">
+  <h1>Проверка текста на машинные штампы</h1>
+  <p>Вставьте пост, отклик или описание товара. Подсветит канцелярит, кальки с английского
+  и предложения, которые человек не дочитает. Текст никуда не отправляется.</p>
+</div>
+
+<div class="wrap cols">
+  <div>
+    <label for="src">ваш текст</label>
+    <textarea id="src" spellcheck="true" placeholder="Вставьте текст сюда. Например: «В современном мире выбор смартфона играет ключевую роль…»"></textarea>
+    <div class="row">
+      <button class="primary" id="check" type="button">Проверить</button>
+      <button id="clear" type="button">Очистить</button>
+    </div>
+  </div>
+
+  <div>
+    <div class="stats">
+      <div class="stat"><b id="s-words">0</b><span>слов</span></div>
+      <div class="stat"><b id="s-sent">0</b><span>предложений</span></div>
+      <div class="stat"><b id="s-avg">0</b><span>слов в среднем</span></div>
+      <div class="stat"><b id="s-hits">0</b><span>замечаний</span></div>
+    </div>
+    <div class="out" id="out"><span class="empty">Здесь появится текст с подсветкой.</span></div>
+    <div class="list" id="list"></div>
+  </div>
+</div>
+
+<footer class="wrap">
+  <span>Владимир Анисимов · посты о технике с инфографикой</span>
+  <span><a href="../card-maker/">генератор карточки</a> · <a href="https://t.me/Helping19_bot">Telegram</a></span>
+</footer>
+
+<script>
+const STOP = [
+  "в мире, где", "в современном мире", "не просто", "давайте разберёмся", "важно отметить",
+  "стоит подчеркнуть", "играет ключевую роль", "является", "данный", "данное", "осуществля",
+  "в рамках", "на сегодняшний день", "широкий спектр", "неотъемлемая часть", "уникальн",
+  "инновационн", "комплексное решение", "индивидуальный подход", "команда профессионалов",
+  "гибкая система", "погрузимся", "путешествие", "экосистем", "синерги", "бесшовн",
+  "масштабиру", "в конце дня", "даёт вам возможность", "делает разницу", "высокое качество",
+  "широкие возможности", "лидер рынка"
+];
+
+const src = document.getElementById("src");
+const out = document.getElementById("out");
+const list = document.getElementById("list");
+
+function escapeHtml(text) {
+  return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function analyze(text) {
+  const hits = [];
+  const lower = text.toLowerCase();
+
+  STOP.forEach(function (phrase) {
+    let from = 0;
+    while (true) {
+      const at = lower.indexOf(phrase, from);
+      if (at === -1) break;
+      hits.push({ start: at, end: at + phrase.length, kind: "штамп", label: phrase });
+      from = at + phrase.length;
+    }
+  });
+
+  const sentenceRe = /[^.!?…\n]+[.!?…]?/g;
+  sentenceRe.lastIndex = 0;
+  let match;
+  let sentences = 0;
+  let totalWords = 0;
+  while ((match = sentenceRe.exec(text)) !== null) {
+    const chunk = match[0].trim();
+    const words = (chunk.match(/[^\s]+/g) || []).filter(function (word) {
+      return /[\p{L}\p{N}]/u.test(word);
+    }).length;
+    if (words < 3) continue;
+    sentences += 1;
+    totalWords += words;
+    if (words > 30) {
+      hits.push({ start: match.index, end: match.index + match[0].length, kind: "длинно", label: words + " слов" });
+    }
+  }
+
+  const dashes = (text.match(/—/g) || []).length;
+  return { hits: hits, sentences: sentences, totalWords: totalWords, dashes: dashes };
+}
+
+function render() {
+  const text = src.value.trim();
+  if (!text) {
+    out.innerHTML = '<span class="empty">Здесь появится текст с подсветкой.</span>';
+    list.innerHTML = "";
+    ["s-words", "s-sent", "s-avg", "s-hits"].forEach(function (id) { document.getElementById(id).textContent = "0"; });
+    return;
+  }
+
+  const result = analyze(text);
+  const sorted = result.hits.slice().sort(function (a, b) { return a.start - b.start; });
+
+  let html = "";
+  let cursor = 0;
+  sorted.forEach(function (hit) {
+    if (hit.start < cursor) return;
+    html += escapeHtml(text.slice(cursor, hit.start));
+    const cls = hit.kind === "длинно" ? "long" : "";
+    html += '<mark class="' + cls + '">' + escapeHtml(text.slice(hit.start, hit.end)) + "</mark>";
+    cursor = hit.end;
+  });
+  html += escapeHtml(text.slice(cursor));
+  out.innerHTML = html.replace(/\n/g, "<br>");
+
+  document.getElementById("s-words").textContent = result.totalWords;
+  document.getElementById("s-sent").textContent = result.sentences;
+  document.getElementById("s-avg").textContent = result.sentences ? Math.round(result.totalWords / result.sentences) : 0;
+  document.getElementById("s-hits").textContent = result.hits.length;
+
+  const groups = {};
+  result.hits.forEach(function (hit) {
+    const key = hit.kind === "штамп" ? hit.label : "предложение длиннее 30 слов";
+    groups[key] = (groups[key] || 0) + 1;
+  });
+
+  const rows = Object.keys(groups).map(function (key) {
+    return "<div><b>" + escapeHtml(key) + "</b><span>" + groups[key] + " раз</span></div>";
+  });
+
+  if (result.dashes > 2) {
+    rows.push("<div><b>тире</b><span>" + result.dashes + " шт — больше одного на абзац уже много</span></div>");
+  }
+
+  list.innerHTML = rows.length ? rows.join("") : '<div><b>чисто</b><span>штампов не нашёл, но прочитайте вслух</span></div>';
+}
+
+document.getElementById("check").addEventListener("click", render);
+document.getElementById("clear").addEventListener("click", function () {
+  src.value = "";
+  render();
+  src.focus();
+});
+src.addEventListener("input", function () {
+  if (src.value.length > 60) render();
+});
+</script>
+</body>
+</html>

@@ -8,12 +8,17 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import subprocess
 import sys
 import urllib.request
+from datetime import date
 from pathlib import Path
 
 from reply import build_offer, build_reply, detect_kind, first_line
+
+MONEY_RE = re.compile(r"(\d[\d\s\u00a0]{2,})\s*(?:₽|руб)")
+COUNT_RE = re.compile(r"(\d{1,2})\s*[–\-—]?\s*(\d{1,2})?\s*пост")
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "radar" / "latest.json"
@@ -45,9 +50,44 @@ def run_radar() -> list[dict]:
 
 
 def load_sent() -> list[str]:
-    if SENT.exists():
-        return json.loads(SENT.read_text(encoding="utf-8"))
-    return []
+    urls: list[str] = []
+    for path in (SENT, ROOT / "radar" / "applied.json"):
+        if path.exists():
+            data = json.loads(path.read_text(encoding="utf-8"))
+            urls += [item if isinstance(item, str) else item.get("url", "") for item in data]
+    return [url for url in urls if url]
+
+
+def money(text: str) -> int | None:
+    """Сколько платят: берём первое похожее на сумму число."""
+    match = MONEY_RE.search(text)
+    if not match:
+        return None
+    digits = re.sub(r"\D", "", match.group(1))
+    return int(digits) if digits else None
+
+
+def per_month(text: str) -> str:
+    """Прикидка месячного дохода, если в тексте есть цена за пост и объём."""
+    rate = money(text)
+    count = COUNT_RE.search(text)
+    if not rate or not count:
+        return ""
+    low = int(count.group(1))
+    high = int(count.group(2) or count.group(1))
+    if rate < 300 or high > 60:
+        return ""
+    return f" · {low * rate:,}–{high * rate:,} ₽/мес".replace(",", " ")
+
+
+def summary(fresh: list[dict], total: int) -> str:
+    lines = [f"Сводка: {date.today().strftime('%d.%m')} · отобрано {len(fresh)} из {total}"]
+    for index, item in enumerate(fresh, start=1):
+        head = first_line(item.get("title") or item["text"], 70)
+        lines.append(f"{index}. {head}{per_month(item['text'])}")
+    lines.append("")
+    lines.append("Отклики ниже, каждый целиком готов к отправке.")
+    return "\n".join(lines)
 
 
 def card(item: dict, index: int) -> str:
@@ -115,6 +155,14 @@ def remember_sent(urls: list[str]) -> None:
     SENT.write_text(json.dumps(sent + urls, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
+def total_found() -> int:
+    total = 0
+    for path in (DATA, WEB):
+        if path.exists():
+            total += len(json.loads(path.read_text(encoding="utf-8")))
+    return total
+
+
 def main() -> None:
     dry = "--dry" in sys.argv
     fresh = next_batch()
@@ -125,6 +173,12 @@ def main() -> None:
     token = os.environ.get("TG_BOT_TOKEN", "").strip()
     chat_id = os.environ.get("TG_CHAT_ID", "").strip()
     urls: list[str] = []
+
+    head = summary(fresh, total_found())
+    if dry or not (token and chat_id):
+        print(head, "\n")
+    else:
+        send(token, chat_id, head)
     for index, item in enumerate(fresh, start=1):
         text = card(item, index)
         if dry or not (token and chat_id):
