@@ -11,7 +11,7 @@ import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from feeds import fl_ru
+from feeds import fl_ru, kwork
 from radar import age_days, load_keywords, score
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -22,7 +22,9 @@ MIN_SCORE = 3
 SKIP = ("актрис", "озвуч", "диктор", "видеомонтаж", "тикток", "верстк", "сайт визитка",
         "флеш", "разработка сайт", "1с", "парсинг", "автоматизац",
         # не наша компетенция: полноценная разработка
-        "лендинг", "figma", "tilda", "тильда", "натяжк", "верстка",
+        "figma", "tilda", "тильда", "натяжк", "верстка",
+        # разработка, которую не берём
+        "сайт-сервис", "разработать сайт", "мобильн", "приложени",
         # заказчик прямо запрещает ИИ — честно проходить мимо
         "без нейросет", "без ии", "нельзя использовать нейросет", "вайбкодер",
         "не рассматриваем ии", "без chatgpt")
@@ -33,7 +35,14 @@ MIN_BUDGET = 400
 def main() -> None:
     weights = load_keywords()
     found = []
-    for item in fl_ru():
+    items: list[dict] = []
+    try:
+        items += fl_ru()
+    except OSError:
+        pass
+    items += kwork(pages=3)
+
+    for item in items:
         lowered = item["text"].lower()
         value = score(item["text"], weights)
         if value < MIN_SCORE or any(word in lowered for word in SKIP):

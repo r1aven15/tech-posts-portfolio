@@ -89,7 +89,7 @@ chromium --headless=new --no-pdf-header-footer \
 
 ```bash
 python3 scripts/radar.py          # Telegram-каналы из radar/channels.txt
-python3 scripts/radar_web.py      # FL.ru (единственная биржа с рабочим RSS)
+python3 scripts/radar_web.py      # FL.ru + Kwork (проекты покупателей)
 python3 scripts/make_reply.py 3   # готовый отклик в outbox/
 python3 scripts/report.py         # откуда лиды, что с откликами
 python3 scripts/report.py --sent <url>
@@ -100,7 +100,10 @@ python3 scripts/push_digest.py         # отправить в Telegram (TG_BOT_
 
 Дайджест сам прикидывает месячный доход, если в тексте есть цена за пост и объём.
 
-Проверено 27.12.2026: Habr Freelance закрылся, Weblancer отдаёт 404, Kwork без RSS.
+Проверено 27.12.2026: Habr Freelance закрылся, Weblancer отдаёт 404.
+Kwork не даёт RSS, но публичная лента проектов отдаёт JSON в `window.stateData` —
+парсим оттуда (`feeds.kwork`), вход не нужен.
+Profi.ru заказы показывают только после регистрации специалиста — не берём.
 Новые источники добавлять только те, где можно откликнуться, а не только прочитать.
 
 ## Подключённые навыки
