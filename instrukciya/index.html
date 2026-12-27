@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Инструкция: бот, радар заказов, портфолио</title>
+<meta name="description" content="Как пользоваться ботом, радаром заказов и портфолио: первый запуск, ежедневные действия, что делать когда клиент написал.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23e4552a'/%3E%3Crect x='9' y='14' width='14' height='3' fill='%23f2eee4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #101215; --paper: #f2eee4; --muted: #a8a49b; --dim: #8a8780;
+    --signal: #e4552a; --rule: rgba(242, 238, 228, .16);
+    --display: 'Literata', Georgia, serif; --data: 'IBM Plex Mono', monospace;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--ink); color: var(--paper); font-family: var(--display); line-height: 1.65; }
+  a { color: var(--paper); text-decoration-color: var(--signal); text-underline-offset: 3px; }
+  a:hover { color: var(--signal); }
+  :focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
+  .wrap { width: min(880px, 100% - 32px); margin: 0 auto; }
+  header { border-bottom: 1px solid var(--rule); }
+  .bar { display: flex; align-items: center; height: 60px; gap: 16px; }
+  .bar a { font-family: var(--data); font-size: 12px; color: var(--muted); text-decoration: none; }
+  .bar a:hover { color: var(--paper); }
+  .bar span { margin-left: auto; font-family: var(--data); font-size: 11px; color: var(--dim); }
+  .head { padding: 44px 0 8px; }
+  h1 { font-size: clamp(28px, 4vw, 44px); font-weight: 600; letter-spacing: -.02em; line-height: 1.1; }
+  .lead { color: var(--muted); margin-top: 14px; max-width: 60ch; }
+  nav.toc { margin: 30px 0 8px; padding: 18px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+  nav.toc b { display: block; font-family: var(--data); font-size: 11px; color: var(--dim); margin-bottom: 10px; text-transform: uppercase; letter-spacing: .08em; }
+  nav.toc ol { list-style: none; counter-reset: toc; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 24px; }
+  nav.toc li { counter-increment: toc; font-size: 15px; }
+  nav.toc li::before { content: counter(toc) ". "; font-family: var(--data); font-size: 11px; color: var(--signal); }
+  nav.toc a { text-decoration: none; color: var(--muted); }
+  nav.toc a:hover { color: var(--paper); }
+  main { padding: 10px 0 60px; }
+  h2 { font-size: clamp(20px, 2.6vw, 27px); font-weight: 600; letter-spacing: -.01em; margin: 44px 0 14px; padding-top: 22px; border-top: 1px solid var(--rule); }
+  main h2:first-of-type { margin-top: 26px; border-top: 0; padding-top: 0; }
+  h3 { font-size: 18px; font-weight: 600; margin: 26px 0 10px; }
+  p { margin: 12px 0; color: #ddd8cd; }
+  ul, ol { margin: 12px 0 12px 22px; color: #ddd8cd; }
+  li { margin: 6px 0; }
+  strong { color: var(--paper); }
+  code { font-family: var(--data); font-size: 13px; background: rgba(242, 238, 228, .08); padding: 1px 5px; }
+  pre { background: rgba(242, 238, 228, .05); border: 1px solid var(--rule); padding: 16px; overflow-x: auto; margin: 16px 0; }
+  pre code { background: none; padding: 0; font-size: 13px; line-height: 1.6; color: #d7d2c7; }
+  table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 15px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  th { font-family: var(--data); font-size: 11px; font-weight: 500; color: var(--dim); text-transform: uppercase; letter-spacing: .06em; }
+  tbody tr:hover { background: rgba(242, 238, 228, .04); }
+  footer { border-top: 1px solid var(--rule); padding: 22px 0 40px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; font-family: var(--data); font-size: 11.5px; color: var(--dim); }
+  footer a { text-decoration: none; border-bottom: 1px solid var(--rule); }
+  footer a:hover { color: var(--signal); }
+  @media (max-width: 720px) {
+    nav.toc ol { grid-template-columns: 1fr; }
+    table { font-size: 14px; }
+    th, td { padding: 8px 8px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a href="../index.html">← портфолио</a>
+    <span>инструкция · бот и радар</span>
+  </div>
+</header>
+
+<div class="wrap head">
+  <h1>Инструкция: как этим пользоваться</h1>
+  <p class="lead">Бот, радар заказов, портфолио и генераторы. От первого запуска до ежедневных действий.</p>
+  <nav class="toc" aria-label="Содержание">
+    <b>Содержание</b>
+    <ol><li><a href="#s1">Что уже работает</a></li><li><a href="#s2">Часть 1. Первый запуск, 15 минут</a></li><li><a href="#s3">Часть 2. Каждый день, 10 минут</a></li><li><a href="#s4">Часть 3. Клиент написал</a></li><li><a href="#s5">Часть 4. Раз в неделю, 20 минут</a></li><li><a href="#s6">Часть 5. Добавить работу в портфолио, 30 минут</a></li><li><a href="#s7">Часть 6. Как поменять тексты бота</a></li><li><a href="#s8">Часть 7. Что за файлы в проекте</a></li><li><a href="#s9">Часть 8. Чего не делать</a></li><li><a href="#s10">Часть 9. Если сломалось</a></li><li><a href="#s11">Часть 10. Куда смотреть</a></li><li><a href="#s12">С чего начать прямо сегодня</a></li></ol>
+  </nav>
+</div>
+
+<main class="wrap">
+<h2 id="s1">Что уже работает</h2>
+<table><thead><tr><th>Что</th><th>Где</th><th>Зачем</th></tr></thead><tbody><tr><td>Бот-приёмщик</td><td>@Helping19_bot в Telegram</td><td>ловит заказы, присылает вакансии, даёт готовые ответы</td></tr><tr><td>Радар заказов</td><td>GitHub Actions, 3 раза в день</td><td>находит заказы в 20 каналах, FL.ru и Kwork</td></tr><tr><td>Портфолио</td><td>r1aven15.github.io/tech-posts-portfolio</td><td>то, что показываешь заказчику</td></tr><tr><td>Генератор карточки</td><td>портфолио → «Генератор карточки»</td><td>собрать карточку 1080×1350 за минуту</td></tr><tr><td>Проверка текста</td><td>портфолио → «Проверить текст»</td><td>убрать штампы перед отправкой</td></tr><tr><td>Демо-лендинг</td><td>портфолио → «Демо-лендинг»</td><td>доказательство, что делаешь сайты</td></tr><tr><td>КП в PDF</td><td>портфолио → kp.pdf</td><td>отправить в чат, где ссылки нельзя</td></tr></tbody></table>
+<h2 id="s2">Часть 1. Первый запуск, 15 минут</h2>
+<ol>
+<li><strong>Взять токен бота.</strong> В Telegram открыть @BotFather, команда <code>/mybots</code>, выбрать своего бота, <code>API Token</code>. Скопировать строку вида <code>1234567:AA...</code>.</li>
+<li><strong>Положить токен в GitHub.</strong> Репозиторий → Settings → Secrets and variables → Actions → New repository secret. Имя: <code>TG_BOT_TOKEN</code>, значение: токен. Сохранить.</li>
+<li><strong>Написать боту <code>/start</code>.</strong> Он запомнит твой chat_id в файл <code>radar/chat_id.txt</code> — по нему радар знает, куда присылать заказы.</li>
+<li><strong>Проверить радар.</strong> Actions → workflow <code>radar</code> → Run workflow. Через минуту в Telegram придут три заказа с готовыми откликами.</li>
+<li><strong>Проверить локально, если удобно.</strong> В терминале:</li>
+</ol>
+<pre><code>TG_BOT_TOKEN=твой_токен python3 scripts/bot_inbox.py</code></pre>
+<p>Дальше всё работает само: радар просыпается в 08:00, 14:00 и 20:00 по Красноярску, бот слушает сообщения круглосуточно и перезапускается каждые 6 часов.</p>
+<h2 id="s3">Часть 2. Каждый день, 10 минут</h2>
+<ol>
+<li>Утром бот присылает <strong>три заказа</strong>. В каждом: откуда, сколько платят, ссылка и готовый текст отклика.</li>
+<li>Открыть заказ по ссылке, прочитать. Не твоё — не тратить время.</li>
+<li>Скопировать отклик целиком, поправить первую строку под конкретный заказ, отправить.</li>
+<li>Вернуться в бота и нажать <strong>«✅ Откликнулся»</strong>. Заказ больше не придёт, а в статистике появится отметка.</li>
+<li>Если утро пропустил — отправить боту <code>/day</code>, придёт следующая порция.</li>
+</ol>
+<p>Правило: <strong>три отклика в день лучше тридцати раз в месяц</strong>. Три в день — это 60–90 в месяц, из них 10–15 отвечают, из них 1–3 дают заказ.</p>
+<h2 id="s4">Часть 3. Клиент написал</h2>
+<ol>
+<li><strong>Переслать его сообщение боту</strong> — не копировать текст, а именно переслать. Бот создаст папку заказа <code>orders/2026-12-27-имя</code> с брифом.</li>
+<li>Отправить клиенту <code>/brief</code> — пять вопросов, которые снимают половину правок.</li>
+<li>Когда спросят цену — <code>/price</code>.</li>
+<li>Работать по брифу из папки заказа.</li>
+<li>Сдать — <code>/done</code>.</li>
+<li>Не твоё или неприятный клиент — <code>/refuse</code>.</li>
+</ol>
+<h2 id="s5">Часть 4. Раз в неделю, 20 минут</h2>
+<pre><code>python3 scripts/check_channels.py   # какие каналы живые и сколько дают заказов
+python3 scripts/report.py           # откуда лиды и что с откликами</code></pre>
+<ul>
+<li>Мёртвые каналы убрать из <code>radar/channels.txt</code>.</li>
+<li>Если какой-то канал даёт больше всех — читать его руками тоже, там бывают заказы, которые фильтр пропустил.</li>
+<li>Обновить кворки на Kwork, если они уже висят неделю без заказов: сменить обложку и первые строки.</li>
+</ul>
+<h2 id="s6">Часть 5. Добавить работу в портфолио, 30 минут</h2>
+<ol>
+<li>Создать папку: <code>posts/09-nazvanie</code>.</li>
+<li>Положить три файла: <code>post.md</code> (текст поста), <code>cover.html</code> (обложка), <code>cover.size</code> (например <code>1080x1350</code>).</li>
+<li>Собрать картинку: <code>bash scripts/render.sh 09</code>.</li>
+<li>Пересобрать главную: <code>python3 scripts/build_gallery.py</code>.</li>
+<li>Отправить на сайт:</li>
+</ol>
+<pre><code>git add -A
+git commit -m &quot;пост 09: о чём он&quot;
+git push</code></pre>
+<p>Через минуту работа на сайте. Ссылка на портфолио остаётся прежней.</p>
+<h2 id="s7">Часть 6. Как поменять тексты бота</h2>
+<p>Все ответы лежат в одном файле — <code>scripts/bot_inbox.py</code>, в самом верху:</p>
+<ul>
+<li><code>HELP</code> — что бот отвечает на <code>/start</code></li>
+<li><code>PRICE</code> — ответ про цену</li>
+<li><code>BRIEF</code> — вопросы клиенту</li>
+<li><code>DONE</code> — текст сдачи работы</li>
+<li><code>REFUSE</code> — вежливый отказ</li>
+<li><code>READY</code> — что бот пишет, когда клиент интересуется услугой</li>
+</ul>
+<p>Порядок правки:</p>
+<ol>
+<li>Изменить текст в файле.</li>
+<li>Проверить без интернета: <code>python3 scripts/bot_inbox.py --selftest</code>.</li>
+<li>Запушить. GitHub сам перезапустит бота, потому что workflow следит за папкой <code>scripts/</code>.</li>
+</ol>
+<h2 id="s8">Часть 7. Что за файлы в проекте</h2>
+<table><thead><tr><th>Файл</th><th>Что делает</th></tr></thead><tbody><tr><td><code>scripts/bot_inbox.py</code></td><td>бот: заказы, команды, кнопка «Откликнулся»</td></tr><tr><td><code>scripts/push_digest.py</code></td><td>собирает три заказа и отправляет в Telegram</td></tr><tr><td><code>scripts/radar.py</code></td><td>ищет заказы в Telegram-каналах</td></tr><tr><td><code>scripts/radar_web.py</code></td><td>ищет заказы на FL.ru и Kwork</td></tr><tr><td><code>scripts/feeds.py</code></td><td>разбор лент: FL.ru, Kwork</td></tr><tr><td><code>scripts/reply.py</code></td><td>тексты откликов под тип задачи</td></tr><tr><td><code>scripts/report.py</code></td><td>статистика: откуда лиды, что с откликами</td></tr><tr><td><code>scripts/check_channels.py</code></td><td>проверка каналов: живые, мёртвые, полезные</td></tr><tr><td><code>scripts/build_gallery.py</code></td><td>собирает главную страницу портфолио</td></tr><tr><td><code>scripts/render.sh</code></td><td>рисует обложки из HTML в PNG</td></tr><tr><td><code>radar/channels.txt</code></td><td>список каналов</td></tr><tr><td><code>radar/keywords.txt</code></td><td>слова, по которым отбираются заказы</td></tr><tr><td><code>radar/applied.json</code></td><td>на что уже откликнулся</td></tr></tbody></table>
+<h2 id="s9">Часть 8. Чего не делать</h2>
+<ul>
+<li><strong>Не платить вперёд</strong> за доступ к заказам, обучение, «гарантированное трудоустройство», депозит. Это всегда потеря денег.</li>
+<li><strong>Не рассылать в личку массово</strong> — за это бан, и репутация восстанавливается годами.</li>
+<li><strong>Не врать про ИИ.</strong> Позиция честная: делаю с ИИ, каждую цифру проверяю руками. Это сильнее, чем делать вид, что всё вручную.</li>
+<li><strong>Не копировать чужие карточки и тексты.</strong> Свои примеры уже есть, их достаточно.</li>
+</ul>
+<h2 id="s10">Часть 9. Если сломалось</h2>
+<table><thead><tr><th>Симптом</th><th>Что делать</th></tr></thead><tbody><tr><td>Бот молчит</td><td>Actions → <code>telegram-bot</code> → Run workflow; проверить секрет <code>TG_BOT_TOKEN</code></td></tr><tr><td>Заказы не приходят</td><td>Actions → <code>radar</code> → Run workflow; посмотреть лог, нет ли ошибки</td></tr><tr><td>«нет chat_id» в логе</td><td>Написать боту <code>/start</code> ещё раз</td></tr><tr><td>Канал не отдаёт заказы</td><td><code>python3 scripts/check_channels.py --dead</code>, убрать мёртвые</td></tr><tr><td>Kwork перестал парситься</td><td>Проверить <code>python3 scripts/radar_web.py</code>; если пусто — площадка поменяла вёрстку, писать мне</td></tr><tr><td>Сайт не обновился</td><td>Подождать 2 минуты, потом проверить Actions → <code>pages</code></td></tr><tr><td>Отклик звучит не по-твоему</td><td>Править <code>scripts/reply.py</code>, там тексты под каждый тип задачи</td></tr></tbody></table>
+<h2 id="s11">Часть 10. Куда смотреть</h2>
+<ul>
+<li>Портфолио: https://r1aven15.github.io/tech-posts-portfolio/</li>
+<li>Генератор карточки: https://r1aven15.github.io/tech-posts-portfolio/card-maker/</li>
+<li>Проверка текста: https://r1aven15.github.io/tech-posts-portfolio/text-check/</li>
+<li>Демо-лендинг: https://r1aven15.github.io/tech-posts-portfolio/demo/remont/</li>
+<li>КП: https://r1aven15.github.io/tech-posts-portfolio/kp.pdf</li>
+<li>Бот: https://t.me/Helping19_bot</li>
+</ul>
+<h2 id="s12">С чего начать прямо сегодня</h2>
+<ol>
+<li>Взять токен и положить в секреты — 5 минут.</li>
+<li>Написать боту <code>/start</code>.</li>
+<li>Запустить <code>radar</code> руками и получить первые три заказа.</li>
+<li>Отправить один отклик.</li>
+<li>Вечером посмотреть, что ответили.</li>
+</ol>
+<p>Всё остальное — когда появится первый заказ.</p>
+</main>
+
+<footer class="wrap">
+  <span>Владимир Анисимов · Красноярск</span>
+  <span><a href="../index.html">портфолио</a> · <a href="https://t.me/Helping19_bot">бот</a></span>
+</footer>
+</body>
+</html>

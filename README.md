@@ -6,6 +6,8 @@
 
 **Галерея с текстами и картинками: [r1aven15.github.io/tech-posts-portfolio](https://r1aven15.github.io/tech-posts-portfolio/)**
 
+**Инструкция по боту и радару заказов: [instrukciya](https://r1aven15.github.io/tech-posts-portfolio/instrukciya/)**
+
 ## Обо мне
 
 Владимир, Красноярск. Начинающий фрилансер: хочу перейти на удалённую работу,
