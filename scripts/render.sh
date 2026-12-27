@@ -28,13 +28,16 @@ for dir in posts/*/; do
     continue
   fi
 
+  size="1080,1350"
+  [ -f "$dir/cover.size" ] && size="$(tr 'x' ',' < "$dir/cover.size")"
+
   "$BROWSER" \
     --headless=new \
     --no-sandbox \
     --disable-gpu \
     --hide-scrollbars \
     --force-device-scale-factor=2 \
-    --window-size=1080,1350 \
+    --window-size="$size" \
     --screenshot="$dir/cover.png" \
     "file://$PWD/$dir/cover.html" 2>/dev/null
 

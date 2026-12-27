@@ -1,0 +1,92 @@
+@font-face {
+  font-family: 'Unbounded';
+  src: url('fonts/unbounded-cyrillic-800.woff2') format('woff2');
+  font-weight: 800;
+  font-display: block;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Unbounded';
+  src: url('fonts/unbounded-latin-800.woff2') format('woff2');
+  font-weight: 800;
+  font-display: block;
+  unicode-range: U+0000-00FF, U+2000-206F, U+20AC;
+}
+@font-face {
+  font-family: 'Plex';
+  src: url('fonts/ibm-plex-sans-cyrillic-400.woff2') format('woff2');
+  font-weight: 400;
+  font-display: block;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Plex';
+  src: url('fonts/ibm-plex-sans-latin-400.woff2') format('woff2');
+  font-weight: 400;
+  font-display: block;
+  unicode-range: U+0000-00FF, U+2000-206F, U+20AC;
+}
+@font-face {
+  font-family: 'Plex';
+  src: url('fonts/ibm-plex-sans-cyrillic-600.woff2') format('woff2');
+  font-weight: 600;
+  font-display: block;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Plex';
+  src: url('fonts/ibm-plex-sans-latin-600.woff2') format('woff2');
+  font-weight: 600;
+  font-display: block;
+  unicode-range: U+0000-00FF, U+2000-206F, U+20AC;
+}
+@font-face {
+  font-family: 'PlexMono';
+  src: url('fonts/ibm-plex-mono-cyrillic-500.woff2') format('woff2');
+  font-weight: 500;
+  font-display: block;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'PlexMono';
+  src: url('fonts/ibm-plex-mono-latin-500.woff2') format('woff2');
+  font-weight: 500;
+  font-display: block;
+  unicode-range: U+0000-00FF, U+2000-206F, U+20AC;
+}
+
+/* сравнение моделей, 1080 × 1350 */
+:root {
+  --bg: #101215;
+  --line: rgba(242, 238, 228, .16);
+  --text: #f2eee4;
+  --muted: #a8a49b;
+  --dim: #8a8780;
+  --orange: #e4552a;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1350px; }
+body {
+  background: radial-gradient(700px 500px at 88% -6%, rgba(228, 85, 42, .20), transparent 70%), var(--bg);
+  color: var(--text); font-family: 'Plex', sans-serif; padding: 60px 64px 52px;
+  display: flex; flex-direction: column; overflow: hidden;
+}
+.top { display: flex; justify-content: space-between; font-family: 'PlexMono', monospace;
+  font-size: 19px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+h1 { font-family: 'Unbounded', sans-serif; font-weight: 800; font-size: 68px; line-height: 1.05;
+  letter-spacing: -.035em; margin-top: 30px; }
+table { width: 100%; border-collapse: collapse; margin-top: 40px; font-size: 24px; }
+th, td { text-align: left; padding: 18px 10px; border-bottom: 1px solid var(--line); }
+th { font-family: 'PlexMono', monospace; font-size: 18px; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--dim); font-weight: 500; }
+td:first-child { color: var(--muted); width: 250px; }
+td.best { color: var(--orange); font-weight: 600; }
+.pick { margin-top: 40px; display: flex; flex-direction: column; gap: 18px; }
+.pick div { display: flex; gap: 16px; align-items: baseline; border-bottom: 1px solid var(--line); padding-bottom: 14px; }
+.pick b { font-family: 'PlexMono', monospace; font-size: 22px; color: var(--orange); font-weight: 500; min-width: 190px; }
+.pick span { font-size: 24px; color: var(--muted); }
+
+.strip { margin-top: auto; border-left: 5px solid var(--orange); background: rgba(228, 85, 42, .10);
+  padding: 20px 26px; font-size: 26px; line-height: 1.32; font-weight: 600; color: #f4ead8; }
+.footer { margin-top: 20px; display: flex; justify-content: space-between; font-family: 'PlexMono', monospace;
+  font-size: 18px; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); }

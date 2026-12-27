@@ -30,6 +30,8 @@
 | 04 | Смарт-часы: четыре цифры и один ящик | [text](posts/04-smartwatch/post.md) | [png](posts/04-smartwatch/cover.png) |
 | 05 | Телевизор: сначала диван, потом дюймы | [text](posts/05-tv/post.md) | [png](posts/05-tv/cover.png) |
 | 06 | Портативная колонка: три цифры для улицы | [text](posts/06-speaker/post.md) | [png](posts/06-speaker/cover.png) |
+| 07 | Карточка для маркетплейса: четыре причины нажать, а не пролистать | [text](posts/07-marketplace/post.md) | [png](posts/07-marketplace/cover.png) |
+| 08 | Три телефона до 30 000 ₽: как выбрать за две минуты | [text](posts/08-compare/post.md) | [png](posts/08-compare/cover.png) |
 <!-- posts:end -->
 
 Товары в примерах вымышленные (`Nova X5`, `AirBeat Pro`, `CleanBot S3`, `Pulse S4`,

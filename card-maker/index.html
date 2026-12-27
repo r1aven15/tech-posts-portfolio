@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Карточка товара за две минуты — генератор инфографики</title>
+<meta name="description" content="Введите четыре характеристики товара и получите готовую инфографику 1080×1350. Работает в браузере, файл скачивается сразу.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23e4552a'/%3E%3Crect x='9' y='9' width='14' height='14' fill='%23f2eee4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #101215; --paper: #f2eee4; --muted: #a8a49b; --dim: #8a8780;
+    --signal: #e4552a; --rule: rgba(242, 238, 228, .16);
+    --display: 'Literata', Georgia, serif; --data: 'IBM Plex Mono', ui-monospace, monospace;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--ink); color: var(--paper); font-family: var(--display); line-height: 1.6; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
+  .wrap { width: min(1120px, 100% - 32px); margin: 0 auto; }
+
+  header { border-bottom: 1px solid var(--rule); }
+  .bar { display: flex; align-items: center; gap: 16px; height: 60px; }
+  .bar a { font-family: var(--data); font-size: 12px; color: var(--muted); text-decoration: none; }
+  .bar a:hover { color: var(--paper); }
+  .bar span { margin-left: auto; font-family: var(--data); font-size: 11px; color: var(--dim); }
+
+  .head { padding: 44px 0 28px; }
+  h1 { font-size: clamp(26px, 3.4vw, 40px); font-weight: 600; letter-spacing: -.02em; line-height: 1.1; }
+  .head p { color: var(--muted); margin-top: 12px; max-width: 46ch; }
+
+  .layout { display: grid; grid-template-columns: 410px 1fr; gap: 40px; padding-bottom: 60px; align-items: start; }
+  fieldset { border: 0; margin-bottom: 22px; }
+  legend { font-family: var(--data); font-size: 11px; color: var(--dim); margin-bottom: 10px; }
+  label { display: block; font-family: var(--data); font-size: 11px; color: var(--dim); margin-bottom: 4px; }
+  input {
+    width: 100%; background: transparent; border: 1px solid var(--rule); color: var(--paper);
+    font-family: var(--display); font-size: 15px; padding: 10px 12px; margin-bottom: 10px;
+  }
+  input:focus { border-color: var(--signal); outline: none; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; }
+  .pair .full { grid-column: 1 / -1; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+  button {
+    font-family: var(--data); font-size: 13px; padding: 14px 22px; cursor: pointer;
+    border: 1px solid var(--rule); background: transparent; color: var(--paper);
+    transition: background .18s, color .18s, border-color .18s;
+  }
+  button:hover { border-color: var(--paper); }
+  button.primary { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+  button.primary:hover { background: var(--signal); border-color: var(--signal); color: #fff; }
+  .hint { font-family: var(--data); font-size: 11px; color: var(--dim); margin-top: 14px; line-height: 1.7; }
+
+  .preview { position: sticky; top: 20px; }
+  .preview canvas { width: 100%; height: auto; display: block; border: 1px solid var(--rule); }
+  .preview p { font-family: var(--data); font-size: 11px; color: var(--dim); margin-top: 10px; }
+
+  footer { border-top: 1px solid var(--rule); padding: 22px 0 40px; display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; font-family: var(--data); font-size: 11.5px; color: var(--dim); }
+  footer a { text-decoration: none; border-bottom: 1px solid var(--rule); }
+  footer a:hover { color: var(--signal); }
+
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; gap: 28px; }
+    .preview { position: static; order: -1; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a href="../index.html">← портфолио</a>
+    <span>генератор · работает в браузере</span>
+  </div>
+</header>
+
+<div class="wrap head">
+  <h1>Карточка товара за две минуты</h1>
+  <p>Введите четыре характеристики — получите готовую инфографику 1080×1350.
+  Ничего не отправляется на сервер: картинка собирается здесь, в браузере.</p>
+</div>
+
+<div class="wrap layout">
+  <form id="form">
+    <fieldset>
+      <legend>товар</legend>
+      <label for="name">название</label>
+      <input id="name" name="name" value="Nova X5" autocomplete="off">
+      <label for="price">цена</label>
+      <input id="price" name="price" value="30 000 ₽" autocomplete="off">
+    </fieldset>
+
+    <fieldset>
+      <legend>четыре характеристики</legend>
+      <div id="pairs"></div>
+    </fieldset>
+
+    <div class="actions">
+      <button type="button" class="primary" id="download">Скачать PNG</button>
+      <button type="button" id="reset">Сбросить</button>
+    </div>
+    <p class="hint">Значение — крупно, единица — мелко. Пояснение пишите бытовым языком:
+    «полтора дня без розетки» вместо «высокая автономность».</p>
+  </form>
+
+  <div class="preview">
+    <canvas id="card" width="1080" height="1350" aria-label="Предпросмотр карточки товара"></canvas>
+    <p id="status" role="status" aria-live="polite">1080 × 1350, 4:5 — формат ленты Telegram</p>
+  </div>
+</div>
+
+<footer class="wrap">
+  <span>Владимир Анисимов · посты о технике с инфографикой</span>
+  <span><a href="https://t.me/Helping19_bot">написать в Telegram</a></span>
+</footer>
+
+<script>
+const FIELDS = [
+  { label: "батарея",  value: "5500", unit: "мА·ч", note: "полтора дня при 6–7 часах экрана" },
+  { label: "экран",    value: "120",  unit: "Гц",   note: "плавная лента и чёткий текст на солнце" },
+  { label: "память",   value: "256",  unit: "ГБ",   note: "около 60 000 фото" },
+  { label: "зарядка",  value: "33",   unit: "Вт",   note: "половина батареи за полчаса" }
+];
+
+const pairsBox = document.getElementById("pairs");
+FIELDS.forEach(function (field, index) {
+  const block = document.createElement("div");
+  block.className = "pair";
+  block.innerHTML = `
+    <div><label for="l${index}">подпись ${index + 1}</label>
+      <input id="l${index}" data-i="${index}" data-k="label" value="${field.label}" autocomplete="off"></div>
+    <div><label for="v${index}">значение</label>
+      <input id="v${index}" data-i="${index}" data-k="value" value="${field.value}" autocomplete="off"></div>
+    <div><label for="u${index}">единица</label>
+      <input id="u${index}" data-i="${index}" data-k="unit" value="${field.unit}" autocomplete="off"></div>
+    <div class="full"><label for="n${index}">пояснение</label>
+      <input id="n${index}" data-i="${index}" data-k="note" value="${field.note}" autocomplete="off"></div>`;
+  pairsBox.appendChild(block);
+});
+
+const canvas = document.getElementById("card");
+const ctx = canvas.getContext("2d");
+const status = document.getElementById("status");
+
+function readState() {
+  return {
+    name: document.getElementById("name").value.trim() || "Товар",
+    price: document.getElementById("price").value.trim(),
+    fields: FIELDS.map(function (_, index) {
+      return {
+        label: document.querySelector('[data-i="' + index + '"][data-k="label"]').value.trim(),
+        value: document.querySelector('[data-i="' + index + '"][data-k="value"]').value.trim(),
+        unit: document.querySelector('[data-i="' + index + '"][data-k="unit"]').value.trim(),
+        note: document.querySelector('[data-i="' + index + '"][data-k="note"]').value.trim()
+      };
+    })
+  };
+}
+
+function wrap(text, maxWidth, font) {
+  ctx.font = font;
+  const words = text.split(" ");
+  const lines = [];
+  let line = "";
+  words.forEach(function (word) {
+    const next = line ? line + " " + word : word;
+    if (ctx.measureText(next).width > maxWidth && line) {
+      lines.push(line);
+      line = word;
+    } else {
+      line = next;
+    }
+  });
+  if (line) lines.push(line);
+  return lines;
+}
+
+function fitValue(text, unit, maxWidth, startSize) {
+  let size = startSize;
+  while (size > 60) {
+    ctx.font = "600 " + size + "px Literata, Georgia, serif";
+    const width = ctx.measureText(text).width + (unit ? ctx.measureText(unit).width * 0.45 + 10 : 0);
+    if (width <= maxWidth) break;
+    size -= 6;
+  }
+  return size;
+}
+
+function draw() {
+  const state = readState();
+  const W = 1080, H = 1350;
+
+  ctx.fillStyle = "#101215";
+  ctx.fillRect(0, 0, W, H);
+
+  const glow = ctx.createRadialGradient(W * 0.85, 0, 0, W * 0.85, 0, W * 0.9);
+  glow.addColorStop(0, "rgba(228,85,42,.20)");
+  glow.addColorStop(1, "rgba(16,18,21,0)");
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, W, H);
+
+  ctx.fillStyle = "#8a8780";
+  ctx.font = "500 26px 'IBM Plex Mono', monospace";
+  ctx.fillText("техника · без маркетингового шума", 64, 92);
+
+  let y = 190;
+  const titleFont = "600 92px Literata, Georgia, serif";
+  ctx.fillStyle = "#f2eee4";
+  wrap(state.name, 900, titleFont).slice(0, 2).forEach(function (line) {
+    ctx.font = titleFont;
+    ctx.fillText(line, 64, y);
+    y += 100;
+  });
+
+  if (state.price) {
+    ctx.font = "600 92px Literata, Georgia, serif";
+    ctx.fillStyle = "#e4552a";
+    ctx.fillText(state.price, 64, y + 10);
+    y += 104;
+  }
+
+  ctx.fillStyle = "#a8a49b";
+  ctx.font = "400 30px Literata, Georgia, serif";
+  wrap("Остальные строки в характеристиках вы не почувствуете. Эти — каждый день.", 900, "400 30px Literata, Georgia, serif").forEach(function (line) {
+    ctx.fillText(line, 64, y + 10);
+    y += 44;
+  });
+
+  const cellW = 464, cellH = 268, gap = 24;
+  const top = y + 56;
+
+  state.fields.forEach(function (field, index) {
+    const x = 64 + (index % 2) * (cellW + gap);
+    const cy = top + Math.floor(index / 2) * (cellH + gap);
+
+    ctx.fillStyle = "rgba(255,255,255,.045)";
+    ctx.fillRect(x, cy, cellW, cellH);
+    ctx.strokeStyle = "rgba(242,238,228,.14)";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(x, cy, cellW, cellH);
+
+    ctx.fillStyle = "#8a8780";
+    ctx.font = "500 24px 'IBM Plex Mono', monospace";
+    ctx.fillText(field.label.toUpperCase(), x + 28, cy + 52);
+
+    const size = fitValue(field.value, field.unit, cellW - 56, 104);
+    ctx.fillStyle = "#f2eee4";
+    ctx.font = "600 " + size + "px Literata, Georgia, serif";
+    ctx.fillText(field.value, x + 28, cy + 158);
+
+    if (field.unit) {
+      const valueWidth = ctx.measureText(field.value).width;
+      ctx.fillStyle = "#e4552a";
+      ctx.font = "500 " + Math.round(size * 0.3) + "px 'IBM Plex Mono', monospace";
+      ctx.fillText(field.unit, x + 28 + valueWidth + 16, cy + 158);
+    }
+
+    ctx.fillStyle = "#a8a49b";
+    ctx.font = "400 26px Literata, Georgia, serif";
+    wrap(field.note, cellW - 56, "400 26px Literata, Georgia, serif").slice(0, 2).forEach(function (line, i) {
+      ctx.fillText(line, x + 28, cy + 208 + i * 32);
+    });
+  });
+
+  ctx.fillStyle = "rgba(228,85,42,.5)";
+  ctx.fillRect(64, 1216, W - 128, 2);
+
+  ctx.fillStyle = "#a8a49b";
+  ctx.font = "400 26px Literata, Georgia, serif";
+  ctx.fillText("Проверяйте эти четыре пункта раньше, чем камеру и число ядер.", 64, 1272);
+
+  ctx.fillStyle = "#8a8780";
+  ctx.font = "400 22px 'IBM Plex Mono', monospace";
+  ctx.fillText("1080 × 1350", 64, 1322);
+  const mark = state.name.slice(0, 28);
+  ctx.fillText(mark, W - 64 - ctx.measureText(mark).width, 1322);
+}
+
+function redraw() {
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(draw);
+  }
+  draw();
+}
+
+document.getElementById("form").addEventListener("input", redraw);
+document.getElementById("form").addEventListener("submit", function (e) { e.preventDefault(); });
+
+document.getElementById("download").addEventListener("click", function () {
+  canvas.toBlob(function (blob) {
+    const link = document.createElement("a");
+    link.download = "карточка-" + (readState().name || "товар").replace(/\s+/g, "-").toLowerCase() + ".png";
+    link.href = URL.createObjectURL(blob);
+    link.click();
+    URL.revokeObjectURL(link.href);
+    status.textContent = "Готово: файл сохранён, 1080 × 1350.";
+  }, "image/png");
+});
+
+document.getElementById("reset").addEventListener("click", function () {
+  document.getElementById("name").value = "Nova X5";
+  document.getElementById("price").value = "30 000 ₽";
+  FIELDS.forEach(function (field, index) {
+    ["label", "value", "unit", "note"].forEach(function (key) {
+      document.querySelector('[data-i="' + index + '"][data-k="' + key + '"]').value = field[key];
+    });
+  });
+  redraw();
+  status.textContent = "1080 × 1350, 4:5 — формат ленты Telegram";
+});
+
+redraw();
+</script>
+</body>
+</html>

@@ -13,15 +13,15 @@ README = ROOT / "README.md"
 
 CARD = """    <article class="work" id="work-{num}">
       <a class="work-cover" href="posts/{slug}/cover.png">
-        <img src="posts/{slug}/cover.png" alt="Инфографика: {title_attr}" loading="lazy" width="1080" height="1350">
+        <img src="posts/{slug}/cover.png" alt="{alt}" loading="lazy" width="{w}" height="{h}">
       </a>
       <div class="work-body">
         <p class="work-tag">{tag}</p>
         <h3>{title}</h3>
         <dl class="work-cells">
-          <div><dt>формат</dt><dd>1080×1350</dd></div>
+          <div><dt>формат</dt><dd>{format}</dd></div>
           <div><dt>в комплекте</dt><dd>png + текст</dd></div>
-          <div><dt>тип</dt><dd>инфографика</dd></div>
+          <div><dt>тип</dt><dd>{kind}</dd></div>
         </dl>
         <div class="work-text" id="text-{num}">{body}</div>
         <div class="work-actions">
@@ -51,8 +51,18 @@ def parse_post(path: Path) -> dict:
         title = path.parent.name
         body = body.strip()
 
+    size = path.parent / "cover.size"
+    if size.exists():
+        w, h = size.read_text(encoding="utf-8").strip().split("x")
+    else:
+        w, h = "1080", "1350"
+
     return {
         "slug": path.parent.name,
+        "w": w,
+        "h": h,
+        "format": f"{w}×{h}",
+        "kind": meta.get("kind", "инфографика"),
         "title": title,
         "tag": meta.get("tag", ""),
         "product": meta.get("product", ""),
@@ -94,6 +104,11 @@ def main() -> None:
                 tag=html.escape(post["tag"]),
                 title=html.escape(post["title"]),
                 title_attr=html.escape(post["title"]),
+                alt=html.escape(f"{post['kind']}: {post['title']}"),
+                w=post["w"],
+                h=post["h"],
+                format=post["format"],
+                kind=html.escape(post["kind"]),
                 body=body_to_html(post["body"]),
             )
         )

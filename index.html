@@ -146,6 +146,16 @@
   .work-actions button:hover, .work-actions a:hover { border-color: var(--signal); color: var(--signal); }
   .work-actions button[aria-expanded="true"] { border-color: var(--signal); color: var(--signal); }
 
+  /* форматы */
+  .formats { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--rule); }
+  .format { padding: 26px 30px 26px 0; border-bottom: 1px solid var(--rule); }
+  .format:nth-child(odd) { border-right: 1px solid var(--rule); padding-right: 30px; }
+  .format:nth-child(even) { padding-left: 30px; }
+  .format h3 { font-size: 19px; margin-bottom: 8px; }
+  .format p { color: var(--muted); font-size: 15.5px; max-width: 40ch; }
+  .format .data { color: var(--dim); display: block; margin-top: 10px; }
+  .live { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+
   .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
   /* бланк: как идёт работа */
@@ -257,11 +267,11 @@
     <section class="band" id="works">
       <div class="band-head">
         <h2>Работы</h2>
-        <p>6 примеров</p>
+        <p>8 примеров</p>
       </div>
     <article class="work" id="work-01">
       <a class="work-cover" href="posts/01-smartphone/cover.png">
-        <img src="posts/01-smartphone/cover.png" alt="Инфографика: Смартфон за 30 000 ₽: четыре цифры, которые вы почувствуете каждый день" loading="lazy" width="1080" height="1350">
+        <img src="posts/01-smartphone/cover.png" alt="инфографика: Смартфон за 30 000 ₽: четыре цифры, которые вы почувствуете каждый день" loading="lazy" width="1080" height="1350">
       </a>
       <div class="work-body">
         <p class="work-tag">смартфон</p>
@@ -301,7 +311,7 @@ Nova X5 — 29 990 ₽, в наличии. Доставка по городу з
 
     <article class="work" id="work-02">
       <a class="work-cover" href="posts/02-headphones/cover.png">
-        <img src="posts/02-headphones/cover.png" alt="Инфографика: ANC: за что вы платите и когда можно не платить" loading="lazy" width="1080" height="1350">
+        <img src="posts/02-headphones/cover.png" alt="инфографика: ANC: за что вы платите и когда можно не платить" loading="lazy" width="1080" height="1350">
       </a>
       <div class="work-body">
         <p class="work-tag">наушники</p>
@@ -339,7 +349,7 @@ AirBeat Pro — 7 990 ₽. Есть в шоуруме, можно послуша
 
     <article class="work" id="work-03">
       <a class="work-cover" href="posts/03-robot-vacuum/cover.png">
-        <img src="posts/03-robot-vacuum/cover.png" alt="Инфографика: Робот-пылесос: три цифры вместо тридцати характеристик" loading="lazy" width="1080" height="1350">
+        <img src="posts/03-robot-vacuum/cover.png" alt="инфографика: Робот-пылесос: три цифры вместо тридцати характеристик" loading="lazy" width="1080" height="1350">
       </a>
       <div class="work-body">
         <p class="work-tag">робот-пылесос</p>
@@ -376,7 +386,7 @@ CleanBot S3 — 24 990 ₽. Работает в шоуруме, можно по�
 
     <article class="work" id="work-04">
       <a class="work-cover" href="posts/04-smartwatch/cover.png">
-        <img src="posts/04-smartwatch/cover.png" alt="Инфографика: Смарт-часы: четыре цифры и один ящик" loading="lazy" width="1080" height="1350">
+        <img src="posts/04-smartwatch/cover.png" alt="инфографика: Смарт-часы: четыре цифры и один ящик" loading="lazy" width="1080" height="1350">
       </a>
       <div class="work-body">
         <p class="work-tag">смарт-часы</p>
@@ -417,7 +427,7 @@ Pulse S4 — 12 990 ₽. Есть в шоуруме, можно примерит
 
     <article class="work" id="work-05">
       <a class="work-cover" href="posts/05-tv/cover.png">
-        <img src="posts/05-tv/cover.png" alt="Инфографика: Телевизор: сначала диван, потом дюймы" loading="lazy" width="1080" height="1350">
+        <img src="posts/05-tv/cover.png" alt="инфографика: Телевизор: сначала диван, потом дюймы" loading="lazy" width="1080" height="1350">
       </a>
       <div class="work-body">
         <p class="work-tag">телевизор</p>
@@ -457,7 +467,7 @@ Zeta 55 — 44 990 ₽, есть на складе.</div>
 
     <article class="work" id="work-06">
       <a class="work-cover" href="posts/06-speaker/cover.png">
-        <img src="posts/06-speaker/cover.png" alt="Инфографика: Портативная колонка: три цифры для улицы" loading="lazy" width="1080" height="1350">
+        <img src="posts/06-speaker/cover.png" alt="инфографика: Портативная колонка: три цифры для улицы" loading="lazy" width="1080" height="1350">
       </a>
       <div class="work-body">
         <p class="work-tag">колонка</p>
@@ -495,6 +505,123 @@ Boom Mini — 5 490 ₽. Стоит в шоуруме, можно включит
         </div>
       </div>
     </article>
+
+    <article class="work" id="work-07">
+      <a class="work-cover" href="posts/07-marketplace/cover.png">
+        <img src="posts/07-marketplace/cover.png" alt="карточка 3:4: Карточка для маркетплейса: четыре причины нажать, а не пролистать" loading="lazy" width="1200" height="1600">
+      </a>
+      <div class="work-body">
+        <p class="work-tag">маркетплейс</p>
+        <h3>Карточка для маркетплейса: четыре причины нажать, а не пролистать</h3>
+        <dl class="work-cells">
+          <div><dt>формат</dt><dd>1200×1600</dd></div>
+          <div><dt>в комплекте</dt><dd>png + текст</dd></div>
+          <div><dt>тип</dt><dd>карточка 3:4</dd></div>
+        </dl>
+        <div class="work-text" id="text-07">В выдаче Wildberries человек видит карточку две секунды. За это время он должен понять,
+что получит, и не наткнуться на «профессиональный вкус» вместо характеристики.
+
+<b>15 бар</b>
+Давление помпы. В кофейне 9 бар, дома хватает и меньше, но 15 даёт стабильную пенку даже
+на дешёвом зерне.
+
+<b>12 программ, включая латте</b>
+Молоко взбивает сама. Руками держать не нужно — это и есть разница с рожковой кофеваркой.
+
+<b>Бак 1,8 л и жёлоб на 12 таблеток</b>
+Не чистить после каждой чашки. Для семьи из трёх человек — примерно раз в неделю.
+
+<b>Промывка за 40 секунд</b>
+Нажал кнопку — машина прогоняет воду. Это то, что делают каждый день и о чём забывают
+в описаниях.
+
+Что здесь сделано иначе: цена стоит в верхней трети, а не мелким шрифтом внизу; вместо
+«широкого функционала» — четыре конкретных сценария; внизу строка про гарантию и доставку,
+потому что она снимает последнее сомнение.</div>
+        <div class="work-actions">
+          <button type="button" data-copy="text-07">скопировать текст</button>
+          <button type="button" data-expand="work-07" aria-expanded="false" aria-controls="text-07">читать текст</button>
+          <a href="posts/07-marketplace/post.md">открыть .md</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="work" id="work-08">
+      <a class="work-cover" href="posts/08-compare/cover.png">
+        <img src="posts/08-compare/cover.png" alt="сравнение: Три телефона до 30 000 ₽: как выбрать за две минуты" loading="lazy" width="1080" height="1350">
+      </a>
+      <div class="work-body">
+        <p class="work-tag">сравнение</p>
+        <h3>Три телефона до 30 000 ₽: как выбрать за две минуты</h3>
+        <dl class="work-cells">
+          <div><dt>формат</dt><dd>1080×1350</dd></div>
+          <div><dt>в комплекте</dt><dd>png + текст</dd></div>
+          <div><dt>тип</dt><dd>сравнение</dd></div>
+        </dl>
+        <div class="work-text" id="text-08">Одинаковые характеристики в таблице не помогают: 5000 и 5500 мА·ч выглядят как одна цифра.
+Поэтому в таблице подсвечено, кто в чём выигрывает, а не просто перечислены строки.
+
+<b>Что сравниваем</b>
+Цена, батарея, экран, память, вес. Камера и число ядер остались за рамками: на выбор
+в этом ценовом диапазоне они влияют меньше, чем кажется.
+
+<b>Кому какой</b>
+Nova X5 — если телефон живёт в руках весь день. Lumen 7 — если важна цена и хватает
+128 ГБ. Argo Neo — если снимаете видео и храните всё на телефоне.
+
+<b>Вывод, который можно применить</b>
+Если не знаете, что выбрать, берите по батарее: её не заменишь. Память можно освободить,
+экран — перетерпеть, аккумулятор — нет.
+
+Формат сравнения заказывают, когда в канале несколько похожих товаров и нужно не продать
+один, а помочь выбрать. Доверие к каналу после такого поста растёт быстрее, чем после рекламы.</div>
+        <div class="work-actions">
+          <button type="button" data-copy="text-08">скопировать текст</button>
+          <button type="button" data-expand="work-08" aria-expanded="false" aria-controls="text-08">читать текст</button>
+          <a href="posts/08-compare/post.md">открыть .md</a>
+        </div>
+      </div>
+    </article>
+    </section>
+  </div>
+
+
+  <div class="wrap">
+    <section class="band" id="formats">
+      <div class="band-head">
+        <h2>Форматы</h2>
+        <p>что можно заказать</p>
+      </div>
+      <div class="formats">
+        <div class="format">
+          <h3>Пост в Telegram</h3>
+          <p>Текст на 900–1500 знаков и инфографика 1080×1350: четыре характеристики,
+          которые человек почувствует.</p>
+          <span class="data">1–2 дня · от 1 200 ₽</span>
+        </div>
+        <div class="format">
+          <h3>Карточка для маркетплейса</h3>
+          <p>Вертикальная 3:4: цена, четыре причины купить, гарантия. Собрана так, чтобы
+          читалась в выдаче с телефона.</p>
+          <span class="data">1 день · от 900 ₽</span>
+        </div>
+        <div class="format">
+          <h3>Сравнение моделей</h3>
+          <p>Таблица на три товара и вывод «кому какой». Работает на доверие к каналу,
+          а не на одну продажу.</p>
+          <span class="data">2 дня · от 1 800 ₽</span>
+        </div>
+        <div class="format">
+          <h3>Лендинг услуги</h3>
+          <p>Страница целиком: структура, тексты, вёрстка, адаптив, заявки в Telegram.
+          Для ремонта, автосервиса, локальных услуг.</p>
+          <span class="data">4–6 дней · от 20 000 ₽</span>
+        </div>
+      </div>
+      <div class="live">
+        <a class="btn" href="card-maker/">Собрать карточку самому</a>
+        <a class="btn" href="demo/remont/">Демо-лендинг</a>
+      </div>
     </section>
   </div>
 

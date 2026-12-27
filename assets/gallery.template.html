@@ -146,6 +146,16 @@
   .work-actions button:hover, .work-actions a:hover { border-color: var(--signal); color: var(--signal); }
   .work-actions button[aria-expanded="true"] { border-color: var(--signal); color: var(--signal); }
 
+  /* форматы */
+  .formats { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--rule); }
+  .format { padding: 26px 30px 26px 0; border-bottom: 1px solid var(--rule); }
+  .format:nth-child(odd) { border-right: 1px solid var(--rule); padding-right: 30px; }
+  .format:nth-child(even) { padding-left: 30px; }
+  .format h3 { font-size: 19px; margin-bottom: 8px; }
+  .format p { color: var(--muted); font-size: 15.5px; max-width: 40ch; }
+  .format .data { color: var(--dim); display: block; margin-top: 10px; }
+  .live { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+
   .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
   /* бланк: как идёт работа */
@@ -260,6 +270,46 @@
         <p>{{COUNT}}</p>
       </div>
 {{POSTS}}
+    </section>
+  </div>
+
+
+  <div class="wrap">
+    <section class="band" id="formats">
+      <div class="band-head">
+        <h2>Форматы</h2>
+        <p>что можно заказать</p>
+      </div>
+      <div class="formats">
+        <div class="format">
+          <h3>Пост в Telegram</h3>
+          <p>Текст на 900–1500 знаков и инфографика 1080×1350: четыре характеристики,
+          которые человек почувствует.</p>
+          <span class="data">1–2 дня · от 1 200 ₽</span>
+        </div>
+        <div class="format">
+          <h3>Карточка для маркетплейса</h3>
+          <p>Вертикальная 3:4: цена, четыре причины купить, гарантия. Собрана так, чтобы
+          читалась в выдаче с телефона.</p>
+          <span class="data">1 день · от 900 ₽</span>
+        </div>
+        <div class="format">
+          <h3>Сравнение моделей</h3>
+          <p>Таблица на три товара и вывод «кому какой». Работает на доверие к каналу,
+          а не на одну продажу.</p>
+          <span class="data">2 дня · от 1 800 ₽</span>
+        </div>
+        <div class="format">
+          <h3>Лендинг услуги</h3>
+          <p>Страница целиком: структура, тексты, вёрстка, адаптив, заявки в Telegram.
+          Для ремонта, автосервиса, локальных услуг.</p>
+          <span class="data">4–6 дней · от 20 000 ₽</span>
+        </div>
+      </div>
+      <div class="live">
+        <a class="btn" href="card-maker/">Собрать карточку самому</a>
+        <a class="btn" href="demo/remont/">Демо-лендинг</a>
+      </div>
     </section>
   </div>
 
