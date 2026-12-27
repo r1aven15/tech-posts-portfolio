@@ -1,17 +1,26 @@
-# Каналы с вакансиями. Один в строке, можно с @.
-# Важно: канал должен иметь публичное веб-превью (t.me/s/<канал>), иначе радар его пропустит.
+# Каналы для радара. Проверено: у всех есть публичное превью t.me/s/<канал>.
+# Цифра в комментарии — сколько подходящих постов дал канал на 27.12.2026.
 
-# сеть Текстодром — вакансии для текста, маркетинга, SMM
-textodromo
-textodrom
+# --- текст, копирайтинг, SMM ---
+copywriter_vacancies   # 6
+textodrom              # 9
+normremote             # 8
+normfreelance          # 2
+FreelanceSferus        # вакансии для дизайнеров и копирайтеров
+textodromo             # сеть Текстодром, часть постов по подписке
 rabotodrom
 
-# фриланс-каналы
-FreelanceSferus
+# --- удалёнка общего профиля ---
+jtbl_vacancy           # 1
+ITjobsFeed             # 1
+digital_jobster
+rabota_freelancee
 
-# общие каналы с удалёнкой
-vakansii
-rabota
-remotejobs
-smm_vakansii
-digital_rabota
+# --- IT и фронтенд: для моей темы почти пусто, оставлены для полноты ---
+forfrontend
+job_react
+rabotafrontend
+javascript_jobs_feed
+habr_career
+love_it_hate
+vibejobsru
