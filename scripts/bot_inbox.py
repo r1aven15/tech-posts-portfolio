@@ -134,25 +134,12 @@ STATELESS = os.environ.get("BOT_STATELESS") == "1"
 
 
 def digest(limit: int = 3) -> list[str]:
-    """Ищет вакансии и собирает карточки с готовыми откликами."""
-    subprocess.run(
-        [sys.executable, str(ROOT / "scripts" / "radar.py"), "--days", "14"],
-        cwd=ROOT,
-        stdout=subprocess.DEVNULL,
-        check=True,
-    )
-    items = json.loads((ROOT / "radar" / "latest.json").read_text(encoding="utf-8"))
-    cards = []
-    for index, item in enumerate(items[:limit], start=1):
-        date = item["date"][:10] if item.get("date") else ""
-        cards.append(
-            f"🎯 {index}. @{item['channel']} · {date}\n"
-            f"{first_line(item['text'], 220)}\n\n"
-            f"Вакансия: {item['url']}\n\n"
-            f"Готовый отклик, копируй целиком:\n"
-            f"————————\n{build_reply(item['text'])}"
-        )
-    return cards or ["Свежих вакансий не нашлось. Попробуй позже."]
+    """Ищет заказы на площадках и в каналах, собирает карточки с откликами."""
+    from push_digest import card, run_radar
+
+    items = run_radar()
+    cards = [card(item, index) for index, item in enumerate(items[:limit], start=1)]
+    return cards or ["Свежих заказов не нашлось. Попробуй позже."]
 
 
 def answer(text: str, sender: str = "клиент") -> str | list[str]:

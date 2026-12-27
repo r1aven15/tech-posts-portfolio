@@ -18,7 +18,9 @@ ROOT = Path(__file__).resolve().parent.parent
 RADAR = ROOT / "radar"
 OUT = RADAR / "web.json"
 
-CATEGORIES = ("текст", "копирайт", "дизайн", "реклам", "маркетинг", "seo", "контент", "соцсет")
+MIN_SCORE = 3
+SKIP = ("актрис", "озвуч", "диктор", "видеомонтаж", "тикток", "верстк", "сайт визитка",
+        "флеш", "разработка сайт", "1с", "парсинг", "автоматизац")
 MAX_AGE_DAYS = 4
 MIN_BUDGET = 400
 
@@ -27,9 +29,9 @@ def main() -> None:
     weights = load_keywords()
     found = []
     for item in fl_ru():
-        category = item["category"].lower()
+        lowered = item["text"].lower()
         value = score(item["text"], weights)
-        if not any(marker in category for marker in CATEGORIES) and value < 2:
+        if value < MIN_SCORE or any(word in lowered for word in SKIP):
             continue
         if item["budget"] is not None and item["budget"] < MIN_BUDGET:
             continue
