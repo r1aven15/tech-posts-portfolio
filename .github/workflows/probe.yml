@@ -3,29 +3,11 @@ on: [workflow_dispatch]
 jobs:
   sources:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
-      - name: Собрать образцы
-        run: |
-          curl -sSL -A "Mozilla/5.0 (X11; Linux x86_64) Chrome/126.0" "https://www.fl.ru/rss/all.xml?category=11" -o fl.xml
-          curl -sSL -A "Mozilla/5.0 (X11; Linux x86_64) Chrome/126.0" "https://kwork.ru/projects" -o kw.html
-          curl -sSL -A "Mozilla/5.0 (X11; Linux x86_64) Chrome/126.0" "https://freelance.ru/projects" -o fr.html
-          echo "=== FL items: $(grep -c '<item>' fl.xml)"
-          python3 - <<'PY'
-          import re
-          s=open('fl.xml',encoding='utf-8',errors='replace').read()
-          items=re.findall(r'<item>(.*?)</item>', s, re.S)[:2]
-          for it in items:
-              print('--- ITEM')
-              print(re.sub(r'\s+',' ', it)[:1200])
-          PY
-          echo "=== KW markers"
-          grep -o 'wants-card[a-z_-]*' kw.html | sort | uniq -c | head
-          python3 - <<'PY'
-          import re
-          s=open('kw.html',encoding='utf-8',errors='replace').read()
-          i=s.find('/projects/')
-          print('slice:', re.sub(r'\s+',' ', s[max(0,i-800):i+800])[:1200])
-          PY
-          echo "=== FR markers"
-          grep -o 'class="[^"]*project[^"]*"' fr.html | sort | uniq -c | sort -rn | head
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Проверить площадки
+        run: python3 scripts/radar_web.py --print
