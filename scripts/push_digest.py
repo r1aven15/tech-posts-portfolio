@@ -13,7 +13,7 @@ import sys
 import urllib.request
 from pathlib import Path
 
-from reply import build_offer, build_reply, first_line
+from reply import build_offer, build_reply, detect_kind, first_line
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "radar" / "latest.json"
@@ -59,6 +59,8 @@ def card(item: dict, index: int) -> str:
         budget = f" · {item['budget']:,} ₽".replace(",", " ")
     head = f"{index}. {place} · {date}{budget}\n" if date else f"{index}. {place}{budget}\n"
     body = first_line(item.get("title") or item["text"], 200) if web else first_line(item["text"], 220)
+    kind = item.get("kind") or detect_kind(item["text"])
+    head = f"{head}Тип задачи: {kind}\n"
     reply = build_offer(item["text"]) if web else build_reply(item["text"])
     return (
         f"🎯 {head}"
@@ -81,10 +83,28 @@ def send(token: str, chat_id: str, text: str) -> None:
 
 
 def next_batch(limit: int = LIMIT) -> list[dict]:
-    """Следующая порция заказов, которые ещё не отправляли."""
+    """Следующая порция: разные типы задач, без повторов."""
     items = run_radar()
     sent = set(load_sent())
-    return [item for item in items if item["url"] and item["url"] not in sent][:limit]
+    fresh = [item for item in items if item["url"] and item["url"] not in sent]
+    picked: list[dict] = []
+    kinds: set[str] = set()
+    for item in fresh:
+        kind = detect_kind(item["text"])
+        if kind in kinds:
+            continue
+        item["kind"] = kind
+        picked.append(item)
+        kinds.add(kind)
+        if len(picked) == limit:
+            return picked
+    for item in fresh:
+        if len(picked) == limit:
+            break
+        if item not in picked:
+            item.setdefault("kind", detect_kind(item["text"]))
+            picked.append(item)
+    return picked
 
 
 def remember_sent(urls: list[str]) -> None:
