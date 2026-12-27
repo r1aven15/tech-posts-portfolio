@@ -1,0 +1,20 @@
+name: probe
+on: [workflow_dispatch]
+jobs:
+  sources:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Проверить площадки
+        run: |
+          probe () {
+            code=$(curl -sSL -A "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/126.0 Safari/537.36" \
+              -o /tmp/out -w "%{http_code} %{size_download}" --max-time 20 "$1" || echo "fail")
+            echo "$code | $1 | $(head -c 90 /tmp/out | tr -d '\n')"
+          }
+          probe "https://api.hh.ru/vacancies?text=%D0%BA%D0%BE%D0%BF%D0%B8%D1%80%D0%B0%D0%B9%D1%82%D0%B5%D1%80&schedule=remote&per_page=3"
+          probe "https://www.fl.ru/rss/all.xml?category=11"
+          probe "https://www.fl.ru/projects/"
+          probe "https://kwork.ru/projects"
+          probe "https://freelance.ru/projects"
+          probe "https://freelancehunt.com/projects"
