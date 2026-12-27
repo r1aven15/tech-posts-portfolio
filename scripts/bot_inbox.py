@@ -189,6 +189,13 @@ def api(token: str, method: str, payload: dict | None = None) -> dict:
         return json.load(response)
 
 
+def owner_id() -> str | None:
+    try:
+        return CHAT_FILE.read_text(encoding="utf-8").strip() or None
+    except OSError:
+        return None
+
+
 def handle(update: dict) -> tuple[int | None, str | list[str] | None]:
     message = update.get("message") or update.get("edited_message") or {}
     text = message.get("text", "")
@@ -233,6 +240,13 @@ def main() -> None:
                 continue
             for part in reply if isinstance(reply, list) else [reply]:
                 api(token, "sendMessage", {"chat_id": chat_id, "text": part, "disable_web_page_preview": True})
+            owner = owner_id()
+            if owner and str(chat_id) != owner:
+                text = (update.get("message") or {}).get("text", "")
+                api(token, "sendMessage", {
+                    "chat_id": owner,
+                    "text": f"🔔 Пишет клиент (chat {chat_id}):\n\n{text[:800]}",
+                })
             first = reply[0] if isinstance(reply, list) else reply
             print("ответ отправлен:", first.splitlines()[0][:60], flush=True)
 
