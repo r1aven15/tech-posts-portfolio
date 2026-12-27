@@ -12,12 +12,11 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from feeds import fl_ru
-from radar import age_days, read_list, score
+from radar import age_days, load_keywords, score
 
 ROOT = Path(__file__).resolve().parent.parent
 RADAR = ROOT / "radar"
 OUT = RADAR / "web.json"
-KEYWORDS = RADAR / "keywords.txt"
 
 CATEGORIES = ("текст", "копирайт", "дизайн", "реклам", "маркетинг", "seo", "контент", "соцсет")
 MAX_AGE_DAYS = 4
@@ -25,7 +24,7 @@ MIN_BUDGET = 400
 
 
 def main() -> None:
-    weights = {word: weight for word, weight in read_list(KEYWORDS)}
+    weights = load_keywords()
     found = []
     for item in fl_ru():
         category = item["category"].lower()
