@@ -27,6 +27,7 @@ jobs:
           if [ -z "$CHAT" ] && [ -f radar/chat_id.txt ]; then CHAT="$(cat radar/chat_id.txt)"; fi
           if [ -z "$CHAT" ]; then
             echo "нет chat_id — напиши боту /start, он запомнит"
+            python3 scripts/push_digest.py --dry
             exit 0
           fi
           TG_CHAT_ID="$CHAT" python3 scripts/push_digest.py
