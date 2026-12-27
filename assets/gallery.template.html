@@ -8,6 +8,9 @@
 <meta property="og:title" content="Посты о технике с инфографикой">
 <meta property="og:description" content="Три примера постов о технике: текст для Telegram и инфографика 1080×1350, которую видно в ленте до открытия.">
 <meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff6b2c'/%3E%3C/svg%3E">
+<meta property="og:image" content="posts/01-smartphone/cover.png">
+<meta name="theme-color" content="#07090d">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
@@ -151,13 +154,131 @@
     .tg { max-height: none; }
     header { padding: 48px 0 34px; }
   }
+
+  /* ── обновление: панель, герой, сетка работ, светлая полоса ── */
+  .topbar { position: sticky; top: 0; z-index: 50; backdrop-filter: blur(18px);
+    background: rgba(7, 9, 13, .76); border-bottom: 1px solid var(--line); }
+  .topbar-in { display: flex; align-items: center; gap: 24px; height: 64px; }
+  .topbar .brand { font-size: 15px; }
+  .nav { display: flex; gap: 22px; margin-left: auto; }
+  .nav a { font-size: 14px; color: var(--muted); text-decoration: none; }
+  .nav a:hover { color: var(--text); }
+  .topbar .btn { font-family: var(--body); font-size: 14px; letter-spacing: 0; text-transform: none;
+    background: var(--orange); border-color: var(--orange); color: #150a05; padding: 10px 20px; }
+  .topbar .btn:hover { color: #150a05; box-shadow: 0 10px 28px rgba(255, 107, 44, .35); }
+
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 999px;
+    border: 1px solid rgba(255,255,255,.18); color: var(--text); text-decoration: none;
+    font-family: var(--body); font-size: 15px; background: rgba(255,255,255,.03);
+    transition: transform .2s, border-color .2s, color .2s, box-shadow .2s; }
+  .btn:hover { transform: translateY(-2px); border-color: var(--orange); color: #fff; }
+  .btn-accent { background: var(--orange); border-color: var(--orange); color: #150a05; font-weight: 600; }
+  .btn-accent:hover { color: #150a05; box-shadow: 0 12px 30px rgba(255,107,44,.35); }
+
+  header.hero { display: grid; grid-template-columns: 1.12fr .88fr; gap: 44px; align-items: center; padding: 72px 0 44px; }
+  .hero-text { max-width: 620px; }
+  .hero-text h1 { font-size: clamp(34px, 4.3vw, 56px); }
+  .hero-text h1 { margin-top: 22px; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .hero-actions .btn { font-family: var(--body); font-size: 15px; letter-spacing: 0; text-transform: none; padding: 13px 24px; }
+  .hero-actions .btn-accent { background: var(--orange); border-color: var(--orange); color: #150a05; }
+  .hero-actions .btn-accent:hover { color: #150a05; }
+  .collage { position: relative; height: 440px; }
+  .collage figure { position: absolute; width: 57%; border-radius: 16px; overflow: hidden;
+    border: 1px solid rgba(255,255,255,.14); box-shadow: 0 34px 70px rgba(0,0,0,.6);
+    transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+  .collage img { width: 100%; display: block; }
+  .collage figure:nth-child(1) { top: 0; left: 0; transform: rotate(-5deg); }
+  .collage figure:nth-child(2) { bottom: 0; right: 0; transform: rotate(4deg); }
+  .collage figure:nth-child(1) { width: 55%; }
+  .collage figure:nth-child(2) { width: 55%; }
+  .collage:hover figure:nth-child(1) { transform: rotate(-7deg) translateY(-8px); }
+  .collage:hover figure:nth-child(2) { transform: rotate(6deg) translateY(8px); }
+
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line); margin-bottom: 34px; }
+  .stats div { padding: 22px 22px; border-right: 1px solid var(--line); }
+  .stats div:last-child { border-right: none; }
+  .stats b { display: block; font-family: var(--display); font-size: 24px; letter-spacing: -.03em; margin-bottom: 2px; }
+  .stats span { color: var(--dim); font-size: 14px; }
+
+  .works { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .works .post { grid-template-columns: 1fr; gap: 16px; padding: 20px; border: 1px solid var(--line);
+    border-radius: 20px; background: linear-gradient(160deg, var(--panel), #0a1118);
+    border-top: 1px solid var(--line); transition: transform .3s, border-color .3s, box-shadow .3s; }
+  .works .post:hover { transform: translateY(-4px); border-color: rgba(255,255,255,.18);
+    box-shadow: 0 26px 60px rgba(0,0,0,.45); }
+  .works .post:first-of-type { grid-column: 1 / -1; grid-template-columns: 400px 1fr;
+    align-items: start; padding: 24px; border-top: 1px solid var(--line); }
+  .works .post:nth-of-type(even):last-of-type { grid-column: 1 / -1; grid-template-columns: 400px 1fr;
+    align-items: start; }
+  .works .post h3 { font-size: 20px; }
+  .works .post:first-of-type h3 { font-size: 26px; }
+  .works .post .tg { font-size: 15.5px; padding: 18px 20px; max-height: 170px; position: relative;
+    mask-image: linear-gradient(180deg, #000 66%, transparent 100%); }
+  .works .post:first-of-type .tg { max-height: 300px; }
+  .works .post.open .tg { max-height: none; mask-image: none; }
+  .works .post .actions { margin-top: auto; }
+  .works .post button, .works .post .link { font-size: 11.5px; padding: 9px 16px; }
+
+  .paper { background: var(--cream); color: #14100c; padding: 72px 0; margin: 44px 0; }
+  .paper .wrap-inner { width: min(1180px, 100% - 44px); margin: 0 auto; }
+  .paper .section-head { border-top: 0; padding-top: 0; }
+  .paper .section-head h2 { color: #14100c; }
+  .paper .mono { color: #8a7862; }
+  .paper .how div { background: rgba(20,16,12,.04); border-color: rgba(20,16,12,.14); }
+  .paper .how h4 { color: #14100c; }
+  .paper .how p { color: #5c4f40; }
+  .paper .note { margin-top: 28px; font-size: 15px; color: #5c4f40; border-left: 3px solid var(--orange);
+    padding-left: 16px; max-width: 62ch; }
+
+  .honest-wrap { border: 1px solid rgba(255, 107, 44, .32); border-radius: 22px; padding: 34px 36px;
+    background: linear-gradient(140deg, rgba(255,107,44,.10), rgba(255,107,44,.02)); margin: 8px 0 40px; }
+  .honest-wrap .mono { margin-bottom: 12px; display: block; }
+  .honest-wrap p { color: #dfd6cb; font-size: 16.5px; max-width: 78ch; }
+  .honest-wrap p + p { margin-top: 10px; }
+
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
+
+  @media (max-width: 1080px) {
+    header.hero { grid-template-columns: 1fr; gap: 36px; }
+    .collage { height: 360px; max-width: 500px; }
+    .works { grid-template-columns: 1fr; }
+    .works .post, .works .post:first-of-type { grid-template-columns: 260px 1fr; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .stats div:nth-child(2) { border-right: none; }
+    .stats div:nth-child(1), .stats div:nth-child(2) { border-bottom: 1px solid var(--line); }
+  }
+  @media (max-width: 780px) {
+    .nav { display: none; }
+    .topbar-in { justify-content: space-between; }
+    header.hero { padding: 46px 0 32px; }
+    .works .post, .works .post:first-of-type { grid-template-columns: 1fr; padding: 16px; }
+    .works .post:first-of-type h3 { font-size: 21px; }
+    .paper { padding: 48px 0; }
+    .honest-wrap { padding: 24px; }
+  }
 </style>
 </head>
 <body>
+<div class="topbar">
+  <div class="wrap topbar-in">
+    <div class="brand"><i></i>Владимир Анисимов</div>
+    <nav class="nav">
+      <a href="#works">Работы</a>
+      <a href="#what">Что входит</a>
+      <a href="#process">Как работаю</a>
+    </nav>
+    <a class="btn" href="#contact">Написать</a>
+  </div>
+</div>
+
 <div class="wrap">
 
-  <header>
-    <div class="brand"><i></i>Владимир Анисимов</div>
+  <header class="hero">
+    <div class="hero-text">
     <h1>Посты о технике,<br>которые <span>понятно читать</span></h1>
     <p class="sub">Товар, характеристики, цена — и никакого «инновационного синергетического решения».
       Короткий текст плюс инфографика, которую видно в ленте до открытия поста.</p>
@@ -172,7 +293,20 @@
       поэтому делаю аккуратно и не беру больше, чем успеваю. Работаю с ИИ — структуру
       и промпты задаю сам, каждую цифру сверяю с карточкой товара, текст вычитываю
       руками. Черновик от нейросети без проверки не отдаю.</p>
+      <div class="hero-actions">
+        <a class="btn btn-accent" href="#contact">Заказать пробный пост</a>
+        <a class="btn" href="#works">Смотреть примеры</a>
+      </div>
+    </div>
+    <div class="collage">{{HERO}}</div>
   </header>
+
+  <div class="stats">
+    <div><b>{{COUNT}}</b><span>работ в портфолио</span></div>
+    <div><b>4:5</b><span>формат инфографики</span></div>
+    <div><b>1–2 дня</b><span>на один пост</span></div>
+    <div><b>бесплатно</b><span>первый пост для канала</span></div>
+  </div>
 
   <section>
     <div class="section-head">
@@ -180,7 +314,9 @@
       <span class="mono">{{COUNT}}</span>
     </div>
 
+<div class="works">
 {{POSTS}}
+    </div>
   </section>
 
   <section>
@@ -234,7 +370,10 @@
     </div>
   </section>
 
-  <section>
+  </div>
+
+  <div class="paper" id="process">
+    <div class="wrap-inner">
     <div class="section-head">
       <h2>Как проходит работа</h2>
       <span class="mono">четыре шага</span>
@@ -258,15 +397,22 @@
         <p>Готовый PNG, текст и исходник макета — чтобы цену можно было поменять без меня.</p>
       </div>
     </div>
-  </section>
+    <p class="note">Первый пост для нового канала делаю бесплатно: дешевле показать, чем спорить о качестве.</p>
+    </div>
+  </div>
 
-  <div class="cta">
+  <div class="wrap">
+
+  <div class="cta" id="contact">
     <div>
       <h2>Нужны посты, которые дочитывают</h2>
       <p>Расскажите про товар и канал — соберу пробный пост: текст и картинку.
       Первый пост бесплатно, чтобы вы посмотрели подачу. Дальше формат и график обсудим под задачу.</p>
     </div>
-    <a class="link" href="mailto:vsend15@mail.ru?subject=Посты%20о%20технике">Написать на почту</a>
+    <div style="display:flex;gap:12px;flex-wrap:wrap">
+      <a class="link" href="https://t.me/Helping19_bot" style="background:var(--orange);border-color:var(--orange);color:#150a05">Написать в Telegram</a>
+      <a class="link" href="mailto:vsend15@mail.ru?subject=Посты%20о%20технике">Почта</a>
+    </div>
   </div>
 
   <footer>
@@ -291,6 +437,25 @@
       });
     });
   });
+  document.querySelectorAll('button[data-more]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var card = document.getElementById(btn.dataset.more);
+      card.classList.toggle('open');
+      btn.textContent = card.classList.contains('open') ? 'Свернуть' : 'Читать текст';
+    });
+  });
+
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) { entry.target.classList.add('in'); observer.unobserve(entry.target); }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.works .post, .how div, .honest-wrap, .cta').forEach(function (el) {
+      el.classList.add('reveal');
+      observer.observe(el);
+    });
+  }
 </script>
 </body>
 </html>

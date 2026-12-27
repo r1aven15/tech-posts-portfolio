@@ -11,7 +11,10 @@ POSTS = ROOT / "posts"
 TEMPLATE = ROOT / "assets" / "gallery.template.html"
 README = ROOT / "README.md"
 
-CARD = """    <article class="post">
+HERO = """<figure><img src="posts/{first}/cover.png" alt="Инфографика: пример {first}"></figure>
+      <figure><img src="posts/{second}/cover.png" alt="Инфографика: пример {second}"></figure>"""
+
+CARD = """    <article class="post" id="post-{num}">
       <a class="cover" href="posts/{slug}/cover.png">
         <img src="posts/{slug}/cover.png" alt="Инфографика: {title_attr}" loading="lazy">
       </a>
@@ -21,6 +24,7 @@ CARD = """    <article class="post">
         <pre class="tg" id="text-{num}">{body}</pre>
         <div class="actions">
           <button data-copy="text-{num}">Скопировать текст</button>
+          <button data-more="post-{num}">Читать текст</button>
           <a class="link" href="posts/{slug}/post.md">Открыть .md</a>
         </div>
       </div>
@@ -97,6 +101,11 @@ def main() -> None:
         )
 
     page = TEMPLATE.read_text(encoding="utf-8")
+    hero = HERO.format(
+        first=posts[0]["slug"],
+        second=posts[2]["slug"] if len(posts) > 2 else posts[-1]["slug"],
+    )
+    page = page.replace("{{HERO}}", hero)
     page = page.replace("{{POSTS}}", "\n\n".join(cards))
     page = page.replace("{{COUNT}}", f"{len(posts)} {plural(len(posts))}")
     (ROOT / "index.html").write_text(page, encoding="utf-8")
